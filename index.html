@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OEE เครื่องพิมพ์ 3 สี M-PT-088</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: แดชบอร์ดผู้ดูแลระบบ เรียบ สะอาด อ่านเร็ว ตามแบบอ้างอิงที่ผู้ใช้เลือก
+   IDEA: แผงควบคุมเครื่องพิมพ์ เมนูซ้ายสีเข้ม การ์ดตัวเลขพร้อมไอคอน และบล็อกที่มีแถบหัวสีเทา
+   PICTURE: การ์ด OEE/A/P/Q แถวบน + กราฟ OEE รายวันคู่กับการ์ดเส้นแนวโน้มยอดดีและของเสีย
+   COLOUR and TYPE: เทาอมฟ้า slate, น้ำเงิน #0665d0 เป็นสีเน้น, Inter + Noto Sans Thai
+   LAYOUT: sidebar 240px + top bar, เนื้อหากว้างสุด 1280px, มือถือ sidebar เลื่อนออกด้วยปุ่มเมนู */
+:root{
+  color-scheme: light;
+  --bg:#f0f2f5; --card:#ffffff; --card-head:#f6f7f9; --line:#e6e9ee; --line-2:#d5dae1;
+  --ink:#2a2f36; --ink-2:#6b7480; --ink-3:#9aa2ad;
+  --side:#1f2530; --side-2:#282f3b; --side-ink:#c8cfd8; --side-dim:#7d8795; --side-on:#ffffff;
+  --top:#ffffff;
+  --accent:#0665d0; --accent-soft:#e7f0fb; --accent-ink:#0b5cb8;
+  --a:#3b82f6; --p:#8b5cf6; --q:#14b8a6; --k:#334155;
+  --a-t:#e8f0fe; --p-t:#f1ebfe; --q-t:#e3f7f4; --k-t:#eceff3;
+  --bar:#94a3b8; --bar-on:#64748b;
+  --good:#1f9d55; --good-ink:#16794a; --good-bg:#e3f5ea;
+  --warn:#e0a100; --warn-ink:#8a6100; --warn-bg:#fff3d6;
+  --crit:#e04f5f; --crit-ink:#c0303f; --crit-bg:#fde7ea;
+  --shadow:0 1px 2px rgba(16,24,40,.04);
+}
+:root[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#1a1f29; --card:#222936; --card-head:#29303e; --line:#323a48; --line-2:#3c4555;
+  --ink:#e6e9ee; --ink-2:#9aa3b0; --ink-3:#717b89;
+  --side:#161b23; --side-2:#212834; --top:#222936;
+  --accent:#4b8fe6; --accent-soft:#1f3350; --accent-ink:#86b5f0;
+  --a:#60a5fa; --p:#a78bfa; --q:#2dd4bf; --k:#cbd5e1;
+  --a-t:#1e3352; --p-t:#2c2650; --q-t:#14393a; --k-t:#2b3342;
+  --bar:#5b6676; --bar-on:#8592a5;
+  --good-ink:#5fd38e; --good-bg:#173525; --warn-ink:#f3c64d; --warn-bg:#3a3016; --crit-ink:#f58b96; --crit-bg:#3d1f26;
+  --shadow:none;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font-family:"Inter","Noto Sans Thai","Leelawadee UI","Tahoma",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;overflow-x:clip;-webkit-font-smoothing:antialiased}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button{font-family:inherit}
+
+/* ---------- sidebar ---------- */
+.sidebar{position:fixed;inset:0 auto 0 0;width:240px;background:var(--side);color:var(--side-ink);display:flex;flex-direction:column;z-index:50;transition:transform .25s ease}
+.side-head{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 16px 0 20px;background:var(--side-2)}
+.logo{display:flex;align-items:center;gap:10px;color:var(--side-on);font-weight:700;font-size:17px;letter-spacing:-.01em;text-decoration:none}
+.logo svg{width:24px;height:24px}
+.logo span{font-weight:400;color:var(--side-dim);font-size:13.5px;white-space:nowrap}
+.logo{white-space:nowrap}
+.theme-sw{display:flex;gap:4px}
+.theme-sw button{width:30px;height:30px;border-radius:6px;border:1px solid transparent;background:none;color:var(--side-dim);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.theme-sw button svg{width:15px;height:15px}
+.theme-sw button.on{background:#ffffff14;border-color:#ffffff22;color:var(--side-on)}
+.side-scroll{overflow-y:auto;flex:1;padding:14px 0 20px}
+.nav-group{font-size:12px;font-weight:600;color:var(--side-dim);padding:16px 20px 6px;letter-spacing:.04em}
+.nav-group:first-child{padding-top:4px}
+nav#tabs button{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;color:var(--side-ink);font-size:14.5px;padding:9px 20px;cursor:pointer;text-align:left;min-height:42px;position:relative}
+nav#tabs button svg{width:17px;height:17px;flex:none;opacity:.75}
+nav#tabs button:hover{color:var(--side-on);background:#ffffff08}
+nav#tabs button.on{color:var(--side-on);background:#ffffff12;font-weight:600}
+nav#tabs button.on svg{opacity:1}
+nav#tabs button.on::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:0 3px 3px 0;background:var(--accent)}
+.side-foot{padding:14px 20px;font-size:12.5px;color:var(--side-dim);border-top:1px solid #ffffff10}
+.side-foot b{color:var(--side-ink);font-weight:600}
+
+/* ---------- top bar ---------- */
+.wrap{margin-left:240px;min-height:100vh;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:30;height:64px;background:var(--top);display:flex;align-items:center;gap:12px;padding:0 28px;box-shadow:var(--shadow);border-bottom:1px solid var(--line)}
+.icon-btn{width:38px;height:38px;border-radius:8px;border:0;background:var(--card-head);color:var(--ink-2);display:none;align-items:center;justify-content:center;cursor:pointer}
+.icon-btn svg{width:18px;height:18px}
+.crumb{font-size:14px;color:var(--ink-2)}
+.crumb b{color:var(--ink);font-weight:600}
+.counters{display:flex;gap:6px;margin-left:auto;align-items:center}
+.today{font-size:13.5px;color:var(--ink-2);background:var(--card-head);padding:6px 12px;border-radius:8px;white-space:nowrap}
+.scrim{display:none}
+@media (max-width:980px){
+  .sidebar{transform:translateX(-100%)}
+  body.nav-open .sidebar{transform:none;box-shadow:0 0 40px rgba(0,0,0,.3)}
+  body.nav-open .scrim{display:block;position:fixed;inset:0;background:rgba(15,20,28,.45);z-index:45}
+  .wrap{margin-left:0}
+  .icon-btn{display:flex}
+  .topbar{padding:0 14px}
+  .today{display:none}
+}
+@media (max-width:520px){ .counters .b-info{display:none} .crumb span{display:none} }
+
+/* ---------- content ---------- */
+main{padding:30px 28px 64px;max-width:1320px;width:100%;margin:0 auto}
+@media (max-width:760px){ main{padding:20px 14px 40px} }
+section.tab{display:none}
+section.tab.on{display:block}
+.page-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.page-head h1{font-size:24px;line-height:1.25;margin:0;font-weight:700;letter-spacing:-.015em}
+.page-head p{margin:4px 0 0;color:var(--ink-2);max-width:72ch;font-size:14.5px}
+.page-head p b{color:var(--accent);font-weight:600}
+.panel,.block{background:var(--card);border-radius:8px;box-shadow:var(--shadow);margin-bottom:22px;border:1px solid var(--line)}
+:root:not([data-theme="dark"]) .panel,:root:not([data-theme="dark"]) .block{border-color:transparent}
+.panel{padding:22px 24px}
+.panel h2{font-size:16px;margin:0 0 2px;line-height:1.35;font-weight:600}
+.panel h3{font-size:15px;margin:18px 0 8px}
+.sub{color:var(--ink-2);font-size:14px;margin:0}
+.block-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 20px;background:var(--card-head);border-radius:8px 8px 0 0;min-height:50px}
+.block-title{font-size:13px;font-weight:700;letter-spacing:.04em;margin:0;text-transform:uppercase;color:var(--ink)}
+.block-opts{display:flex;align-items:center;gap:6px;color:var(--ink-3);font-size:13px}
+.block-content{padding:18px 20px 20px}
+@media (max-width:760px){ .panel{padding:16px} .block-content{padding:14px 14px 16px} .block-header{padding:12px 14px} }
+.muted{color:var(--ink-2);font-size:14px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gt{grid-template-columns:repeat(2,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+.split-dash{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.split-dash > *{margin-bottom:0}
+.row-dash{margin-bottom:22px}
+@media (max-width:1100px){ .split{grid-template-columns:1fr} }
+@media (max-width:980px){ .split-dash{grid-template-columns:1fr} }
+@media (max-width:860px){ .g3,.g4{grid-template-columns:1fr 1fr} }
+@media (max-width:520px){ .g2,.g3,.g4,.gt{grid-template-columns:1fr} }
+td.nw{white-space:nowrap}
+
+/* ---------- KPI cards (reference style) ---------- */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-bottom:22px}
+@media (max-width:1100px){ .kpi-grid{grid-template-columns:1fr 1fr} }
+@media (max-width:480px){ .kpi-grid{grid-template-columns:1fr 1fr;gap:12px} }
+.kpi{background:var(--card);border-radius:8px;box-shadow:var(--shadow);display:flex;flex-direction:column;border:1px solid var(--line)}
+:root:not([data-theme="dark"]) .kpi{border-color:transparent}
+.kpi-body{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:20px 20px 18px}
+.kpi-val{font-size:28px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi-lab{font-size:14px;color:var(--ink-2);font-weight:500;margin-top:2px}
+.kpi-ic{width:52px;height:52px;border-radius:50%;background:var(--ic-t);color:var(--ic);display:flex;align-items:center;justify-content:center;flex:none}
+.kpi-ic svg{width:22px;height:22px}
+.kpi.a{--ic:var(--a);--ic-t:var(--a-t)} .kpi.p{--ic:var(--p);--ic-t:var(--p-t)} .kpi.q{--ic:var(--q);--ic-t:var(--q-t)} .kpi.k{--ic:var(--accent);--ic-t:var(--accent-soft)}
+.kpi-bar{height:4px;background:var(--line);margin:0 20px 14px;border-radius:2px;overflow:hidden}
+.kpi-bar i{display:block;height:100%;background:var(--ic);border-radius:2px}
+.kpi-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 20px;background:var(--card-head);border-radius:0 0 8px 8px;font-size:13.5px;color:var(--accent-ink);font-weight:500;border:0;width:100%;cursor:pointer;text-align:left;font-family:inherit;min-height:42px;margin-top:auto}
+.kpi-foot:hover{color:var(--accent)}
+.kpi-foot svg{width:16px;height:16px;opacity:.6}
+@media (max-width:480px){ .kpi-body{padding:14px} .kpi-ic{width:40px;height:40px} .kpi-ic svg{width:18px;height:18px} .kpi-val{font-size:22px} .kpi-bar{margin:0 14px 12px} .kpi-foot{padding:8px 14px;font-size:12.5px} }
+
+.main-row{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;margin-bottom:22px}
+.main-row > .block{margin-bottom:0}
+.side-cards{display:flex;flex-direction:column;gap:22px}
+@media (max-width:1100px){ .main-row{grid-template-columns:1fr} .side-cards{display:grid;grid-template-columns:1fr 1fr} }
+@media (max-width:520px){ .side-cards{grid-template-columns:1fr} }
+.spark{background:var(--card);border-radius:8px;box-shadow:var(--shadow);overflow:hidden;display:flex;flex-direction:column;flex:1;border:1px solid var(--line)}
+:root:not([data-theme="dark"]) .spark{border-color:transparent}
+.spark-top{display:flex;justify-content:space-between;align-items:flex-start;padding:18px 20px 6px;gap:8px}
+.spark-val{font-size:26px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.spark-lab{font-size:14px;color:var(--ink-2);font-weight:500}
+.spark svg{display:block;width:100%;height:92px;margin-top:auto}
+.delta{font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:5px;white-space:nowrap;display:inline-flex;gap:3px;align-items:center}
+.delta.up-good,.delta.down-good{background:var(--good-bg);color:var(--good-ink)}
+.delta.up-bad,.delta.down-bad{background:var(--crit-bg);color:var(--crit-ink)}
+.delta.flat{background:var(--card-head);color:var(--ink-2)}
+
+/* ---------- drop zone ---------- */
+.drop{display:flex;align-items:center;gap:16px;border:2px dashed var(--line-2);border-radius:8px;padding:18px 20px;margin-top:10px;cursor:pointer;background:var(--card-head);transition:border-color .15s,background .15s}
+.drop svg{width:34px;height:34px;color:var(--accent);flex:none}
+.drop:hover,.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+
+mark{background:#ffe58a;color:inherit;border-radius:3px;padding:0 1px}
+@media (max-width:860px){ #s_grid{grid-template-columns:1fr 1fr!important} }
+@media (max-width:520px){ #s_grid{grid-template-columns:1fr!important} }
+#q_summary .mstats{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+@media (max-width:860px){ #q_summary .mstats{grid-template-columns:1fr 1fr} }
+
+.sample-chip .sx{display:none;margin-left:4px;font-size:11px;width:18px;height:18px;border-radius:50%;background:#ffffff33;align-items:center;justify-content:center}
+.sample-chip.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.sample-chip.on .sx{display:inline-flex}
+.sample-chip.on:hover{filter:brightness(1.08)}
+
+.sync{font-size:13px;padding:5px 10px;border-radius:6px;white-space:nowrap;background:var(--card-head);color:var(--ink-2)}
+.sync.ok{background:var(--good-bg);color:var(--good-ink)} .sync.err{background:var(--crit-bg);color:var(--crit-ink)}
+.side-foot a{display:block;margin-top:8px;color:#9cc3f5;text-decoration:none;font-weight:600}
+.side-foot a:hover{text-decoration:underline}
+#loading{position:fixed;inset:0;background:rgba(15,20,28,.45);z-index:80;display:flex;align-items:center;justify-content:center}
+#loading>div{background:var(--card);color:var(--ink);padding:20px 26px;border-radius:10px;display:flex;gap:14px;align-items:center;font-size:15px}
+.spin{width:22px;height:22px;border:3px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp 0.8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (max-width:520px){ .sync{display:none} }
+
+/* ---------- day picker ---------- */
+.daybar{display:flex;align-items:center;gap:8px;margin:-6px 0 20px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin}
+.daybar .lbl{font-size:13px;font-weight:600;color:var(--ink-2);margin-right:4px;white-space:nowrap}
+.day-chip{border:1px solid var(--line-2);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.3;min-height:48px;flex:none}
+.day-chip small{font-size:12px;color:var(--ink-2);font-weight:500}
+.day-chip:hover{border-color:var(--accent)}
+.day-chip.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.day-chip.on small{color:#ffffffcc}
+.day-chip .low{color:var(--crit-ink)}
+.day-chip.on .low{color:#fff}
+.chart rect[data-day]{cursor:pointer}
+@media (max-width:520px){ .daybar .lbl{display:none} }
+
+/* ---------- forms ---------- */
+label.f{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--ink-2);font-weight:500}
+label.f .req::after{content:" *";color:var(--crit-ink)}
+input,select,textarea{font:inherit;font-size:15.5px;color:var(--ink);background:var(--card);border:1px solid var(--line-2);border-radius:6px;padding:8px 12px;width:100%;min-height:42px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+input[type=checkbox],input[type=radio]{width:18px;height:18px;min-height:0;accent-color:var(--accent);box-shadow:none}
+textarea{min-height:150px;font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:13.5px;line-height:1.5}
+.inrow{display:flex;gap:6px}
+.inrow input{flex:1}
+.fieldset{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}
+.fieldset:first-of-type{border-top:0;padding-top:0;margin-top:4px}
+.fieldset > .fs-legend{display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px;letter-spacing:.04em;margin-bottom:14px;color:var(--ink)}
+.fieldset > .fs-legend i{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent);font-style:normal;font-size:13px}
+.btn{font:inherit;font-size:14.5px;border:1px solid var(--line-2);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:6px;cursor:pointer;white-space:nowrap;min-height:40px;display:inline-flex;align-items:center;gap:7px;font-weight:500}
+.btn:hover{background:var(--card-head)}
+.btn svg{width:16px;height:16px}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn.pri:hover{filter:brightness(1.08)}
+.btn.dark{background:var(--k);border-color:var(--k);color:var(--card)}
+.btn.danger{color:var(--crit-ink);border-color:color-mix(in srgb,var(--crit) 45%,transparent)}
+.btn.sm{padding:4px 12px;font-size:13.5px;min-height:34px}
+.btn.chip{padding:4px 12px;font-size:13.5px;min-height:42px;background:var(--card-head)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);min-height:42px;cursor:pointer}
+.seg{display:inline-flex;background:var(--card-head);border-radius:7px;padding:3px;gap:2px;border:1px solid var(--line)}
+.seg label{padding:5px 14px;cursor:pointer;font-size:14px;display:flex;gap:6px;align-items:center;border-radius:5px;min-height:34px;color:var(--ink-2)}
+.seg label:has(input:checked){background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.filters select{width:auto;min-width:150px;font-size:14px;min-height:38px;background:var(--card);font-weight:500}
+
+/* ---------- badges & issues ---------- */
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;padding:2px 9px;border-radius:5px;font-weight:600;white-space:nowrap;line-height:1.7}
+.b-ok{background:var(--good-bg);color:var(--good-ink)}
+.b-warn{background:var(--warn-bg);color:var(--warn-ink)}
+.b-err{background:var(--crit-bg);color:var(--crit-ink)}
+.b-info{background:var(--card-head);color:var(--ink);border:1px solid var(--line)}
+.issues{margin:6px 0 0;padding-left:0;list-style:none;font-size:13.5px}
+.issues li{padding-left:18px;position:relative;margin:2px 0}
+.issues li::before{position:absolute;left:0;font-weight:700}
+.issues li.e{color:var(--crit-ink)}.issues li.e::before{content:"✕"}
+.issues li.w{color:var(--warn-ink)}.issues li.w::before{content:"!"}
+
+/* ---------- tables ---------- */
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--card-head);font-weight:700;color:var(--ink-2);font-size:12.5px;letter-spacing:.03em;text-transform:uppercase;position:sticky;top:0;z-index:1;white-space:nowrap}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr:hover td{background:color-mix(in srgb,var(--card-head) 70%,transparent)}
+tr.row-err td{background:color-mix(in srgb,var(--crit-bg) 55%,transparent)}
+tr.row-warn td{background:color-mix(in srgb,var(--warn-bg) 45%,transparent)}
+.tablewrap{overflow:auto;max-height:600px;border:1px solid var(--line);border-radius:6px}
+.tablewrap table th:first-child,.tablewrap table td:first-child{padding-left:16px}
+td input.cell{padding:4px 8px;font-size:14px;min-height:34px}
+td input.cell.bad{border-color:var(--crit);background:var(--crit-bg)}
+.wo-link{font:inherit;font-weight:600;background:none;border:0;padding:0;color:var(--accent-ink);cursor:pointer}
+.wo-link:hover{text-decoration:underline}
+.empty{padding:36px 20px;text-align:center;color:var(--ink-2)}
+
+/* ---------- mini stats (form preview) ---------- */
+.mstats{display:grid;gap:12px;margin-top:12px}
+.mstat{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center}
+.mstat .ic{width:34px;height:34px;border-radius:50%;background:var(--ic-t);color:var(--ic);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.mstat .nm{font-size:14px;font-weight:500}
+.mstat .nm small{display:block;font-size:12.5px;color:var(--ink-2);font-weight:400}
+.mstat .v{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+.mstat .bar{grid-column:2/4;height:4px;background:var(--line);border-radius:2px;margin-top:-6px}
+.mstat .bar i{display:block;height:100%;background:var(--ic);border-radius:2px}
+.mstat.a{--ic:var(--a);--ic-t:var(--a-t)} .mstat.p{--ic:var(--p);--ic-t:var(--p-t)} .mstat.q{--ic:var(--q);--ic-t:var(--q-t)} .mstat.k{--ic:var(--accent);--ic-t:var(--accent-soft)}
+.mstat.k .v{font-size:24px}
+
+/* ---------- dashboard parts ---------- */
+.chart svg{width:100%;height:auto;display:block}
+.chart text{font-family:inherit;fill:var(--ink-2);font-size:12.5px}
+.chart .vlab{fill:var(--ink);font-weight:600;font-size:13px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--ink-2);justify-content:center;margin-bottom:8px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:2px}
+.lossrow{display:grid;grid-template-columns:210px minmax(0,1fr) 140px;gap:12px;align-items:center;padding:7px 0}
+.lossrow .track{height:10px;background:var(--card-head);border-radius:5px}
+.lossrow .bar{height:100%;border-radius:5px;background:var(--s)}
+.lossrow .v{font-variant-numeric:tabular-nums;font-size:14px;text-align:right;white-space:nowrap}
+.lossrow .nm{display:flex;align-items:center;gap:8px;font-size:14px}
+.lossrow .nm i{width:10px;height:10px;border-radius:2px;background:var(--s);flex:none}
+.lossrow.c{--s:var(--a)} .lossrow.m{--s:var(--p)} .lossrow.y{--s:var(--q)} .lossrow.k{--s:var(--k)}
+.lossrow.k{border-top:1px solid var(--line);margin-top:8px;padding-top:13px;font-weight:600}
+@media (max-width:620px){ .lossrow{grid-template-columns:1fr auto;gap:4px 10px} .lossrow .track{grid-column:1/-1;grid-row:2} }
+.minibar{height:6px;background:var(--card-head);border-radius:3px;min-width:70px}
+.minibar>div{height:100%;background:var(--accent);border-radius:3px}
+#tip{position:fixed;pointer-events:none;background:#1f2530;color:#fff;font-size:13px;padding:8px 11px;border-radius:6px;z-index:60;display:none;max-width:280px;line-height:1.5}
+.insights{margin:0;padding:0;list-style:none}
+.insights li{padding:11px 0 11px 30px;border-top:1px solid var(--line);position:relative;font-size:14.5px}
+.insights li:first-child{border-top:0;padding-top:2px}
+.insights li::before{content:"";position:absolute;left:6px;top:19px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.insights li:first-child::before{top:10px}
+.insights li.alert{color:var(--crit-ink)} .insights li.alert::before{background:var(--crit);box-shadow:0 0 0 4px var(--crit-bg)}
+
+/* ---------- import steps ---------- */
+.steps{list-style:none;padding:0;margin:0;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;padding:0 0 28px 52px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:-2px;width:34px;height:34px;border-radius:50%;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700}
+.steps>li::after{content:"";position:absolute;left:16.5px;top:38px;bottom:6px;width:1px;background:var(--line-2)}
+.steps>li:last-child::after{display:none}
+.steps h3{margin:2px 0 4px;font-size:16px}
+
+/* ---------- misc ---------- */
+dialog{border:0;border-radius:10px;padding:0;max-width:780px;width:94vw;background:var(--card);color:var(--ink);box-shadow:0 24px 60px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(15,20,28,.5)}
+dialog .dh{padding:14px 20px;background:var(--card-head);border-radius:10px 10px 0 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+dialog .db{padding:16px 20px;max-height:70vh;overflow:auto}
+dialog .df{padding:12px 20px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+.formula{font-family:ui-monospace,"SF Mono",Consolas,monospace;font-size:13.5px;background:var(--card-head);border-radius:6px;padding:14px 16px;white-space:pre-wrap;line-height:1.75;overflow-x:auto}
+#toast{position:fixed;bottom:24px;right:24px;background:#1f2530;color:#fff;padding:12px 18px;border-radius:8px;font-size:14.5px;z-index:70;display:none;max-width:420px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+@media (max-width:760px){ #toast{left:14px;right:14px;bottom:14px;max-width:none} }
+.note{background:var(--accent-soft);border-radius:6px;padding:12px 14px;font-size:14.5px}
+code{background:var(--card-head);padding:1px 6px;border-radius:4px;font-size:13.5px}
+.help h3{font-size:15.5px;margin:24px 0 8px}
+.help ol,.help ul{padding-left:22px;margin:0}
+.help li{margin:6px 0;max-width:82ch}
+.sticky{position:sticky;top:86px}
+@media (max-width:1100px){ .sticky{position:static} }
+@media print{ .sidebar,.topbar,.actions,.filters,button{display:none!important} .wrap{margin:0} section.tab{display:block!important} }
+</style>
+<script>try{const t=localStorage.getItem("oee_theme");if(t)document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme: dark)").matches)document.documentElement.dataset.theme="dark";}catch(e){}</script>
+</head>
+<body>
+<aside class="sidebar" id="sidebar">
+  <div class="side-head">
+    <a class="logo" href="#" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/><path d="M12 1.5v21M1.5 12h21"/></svg>OEE<span>M-PT-088</span></a>
+    <div class="theme-sw">
+      <button id="th_dark" aria-label="โหมดมืด" title="โหมดมืด"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button id="th_light" aria-label="โหมดสว่าง" title="โหมดสว่าง"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    </div>
+  </div>
+  <div class="side-scroll">
+    <nav id="tabs" aria-label="เมนูหลัก">
+      <div class="nav-group">ภาพรวม</div>
+      <button data-tab="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13 16 9"/><path d="M3.5 17a9 9 0 1 1 17 0"/><circle cx="12" cy="13" r="1.2"/></svg>Dashboard OEE</button>
+      <div class="nav-group">งานประจำวัน</div>
+      <button data-tab="form" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>บันทึกงานพิมพ์</button>
+      <button data-tab="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>นำเข้าจากรูป/ไฟล์</button>
+      <div class="nav-group">ข้อมูล</div>
+      <button data-tab="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>ค้นหาข้อมูล</button>
+      <button data-tab="data"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/></svg>ข้อมูลการผลิตทั้งหมด</button>
+      <div class="nav-group">ระบบ</div>
+      <button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>ตั้งค่าการคำนวณ</button>
+      <button data-tab="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2Z"/><path d="M4 19V5M8 7h7"/></svg>คู่มือการใช้งาน</button>
+    </nav>
+  </div>
+  <div class="side-foot">เครื่องพิมพ์ 3 สี <b>M-PT-088</b><br>ระบบบันทึกยอดการผลิตประจำวัน<a id="sheet_link" href="#" target="_blank" rel="noopener" hidden>เปิดข้อมูลใน Google Sheet ↗</a></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<div class="wrap">
+<header class="topbar">
+  <button class="icon-btn" id="menu_btn" aria-label="เปิดเมนู"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <div class="crumb"><span>แผนกเครื่องพิมพ์ 3 สี / </span><b id="crumb_now">บันทึกงานพิมพ์</b></div>
+  <div class="counters" id="counters"></div>
+  <span class="sync" id="sync" hidden></span>
+  <div class="today" id="today"></div>
+</header>
+
+<main>
+<!-- ===================== FORM ===================== -->
+<section class="tab on" id="tab-form">
+  <div class="page-head">
+    <div><h1>บันทึกงานพิมพ์</h1><p>กรอกแทนใบรายงานกระดาษ กดปุ่ม "ตอนนี้" เพื่อลงเวลาอัตโนมัติ ระบบจะตรวจข้อมูลและคำนวณ OEE ของงานให้ขณะกรอก</p></div>
+  </div>
+  <div class="split">
+    <div class="panel">
+      <div class="fieldset">
+        <div class="fs-legend"><i>1</i>ข้อมูลใบผลิต</div>
+        <div class="grid g4">
+          <label class="f"><span class="req">วันที่</span><input type="date" id="f_date"><span class="inrow" style="gap:4px"><button class="btn sm" data-day-quick="0">วันนี้</button><button class="btn sm" data-day-quick="-1">เมื่อวาน</button></span></label>
+          <label class="f"><span class="req">เลขที่ใบผลิต</span><input id="f_wo" placeholder="WO-025"></label>
+          <label class="f"><span class="req">รายการ</span><input id="f_item" list="itemlist" placeholder="เช่น P-101"></label>
+          <label class="f"><span class="req">ความเร็ว (ม./นาที)</span><input type="number" id="f_speed" min="0" step="1" inputmode="numeric"></label>
+        </div>
+      </div>
+      <div class="fieldset">
+        <div class="fs-legend"><i>2</i>เวลา</div>
+        <div class="grid gt">
+          <label class="f"><span class="req">QC เริ่ม</span><div class="inrow"><input type="time" id="f_qs"><button class="btn chip" data-now="f_qs">ตอนนี้</button></div></label>
+          <label class="f"><span class="req">QC เสร็จ</span><div class="inrow"><input type="time" id="f_qe"><button class="btn chip" data-now="f_qe">ตอนนี้</button></div></label>
+          <label class="f"><span class="req">เริ่มพิมพ์</span><div class="inrow"><input type="time" id="f_ps"><button class="btn chip" data-now="f_ps">ตอนนี้</button></div></label>
+          <label class="f"><span class="req">พิมพ์เสร็จ</span><div class="inrow"><input type="time" id="f_pe"><button class="btn chip" data-now="f_pe">ตอนนี้</button></div></label>
+        </div>
+      </div>
+      <div class="fieldset">
+        <div class="fs-legend"><i>3</i>ผลผลิตและเหตุขัดข้อง</div>
+        <div class="grid g4">
+          <label class="f"><span class="req">งานดี OK (ชิ้น)</span><input type="number" id="f_ok" min="0" step="1" inputmode="numeric"></label>
+          <label class="f"><span class="req">ของเสีย NG (ชิ้น)</span><input type="number" id="f_ng" min="0" step="1" inputmode="numeric" placeholder="ไม่มีให้ใส่ 0"></label>
+          <label class="f">หยุดเครื่อง (นาที)<input type="number" id="f_stop" min="0" step="1" value="0" inputmode="numeric"></label>
+          <label class="f">สาเหตุที่หยุด
+            <select id="f_reason">
+              <option value="">ไม่มี</option>
+              <option>เคลียร์เศษฟิล์ม</option><option>ล้างลูกกลิ้ง</option><option>จัดแนวสี</option>
+              <option>รอวัตถุดิบ</option><option>เครื่องขัดข้อง</option><option>อื่น ๆ</option>
+            </select></label>
+        </div>
+        <div class="grid g2" style="margin-top:14px;align-items:end">
+          <label class="chk"><input type="checkbox" id="f_plate"> มีการเปลี่ยนเพลทก่อนพิมพ์งานนี้</label>
+          <label class="f">หมายเหตุเพิ่มเติม<input id="f_remark" placeholder="ถ้ามี"></label>
+        </div>
+      </div>
+      <div class="actions" style="margin-top:22px">
+        <button class="btn pri" id="f_save">บันทึกงาน</button>
+        <button class="btn" id="f_draft" title="สำหรับงานที่ยังไม่จบ เช่น รอวัตถุดิบ ระบบจะพักไว้และยังไม่นำไปคำนวณ">บันทึกไว้ก่อน (งานยังไม่จบ)</button>
+        <button class="btn" id="f_clear">ล้างฟอร์ม</button>
+      </div>
+    </div>
+    <div class="sticky">
+      <div class="panel" id="f_preview_box">
+        <h2>ผลของงานนี้</h2>
+        <div id="f_preview"><p class="sub">เริ่มกรอกข้อมูล แล้วผล OEE จะขึ้นที่นี่ทันที</p></div>
+      </div>
+      <div class="panel">
+        <h2>บันทึกล่าสุด</h2>
+        <div id="recent" style="margin-top:10px"></div>
+      </div>
+    </div>
+  </div>
+  <datalist id="itemlist"></datalist>
+</section>
+
+<!-- ===================== AI IMPORT ===================== -->
+<section class="tab" id="tab-ai">
+  <div class="page-head">
+    <div><h1>นำเข้าจากรูปใบบันทึกหรือไฟล์</h1><p>ใช้กับใบบันทึกกระดาษที่มีอยู่ หรือข้อมูลการผลิตชุดใหม่ ทุกแถวจะถูกตรวจก่อนนำเข้า เพราะ AI อาจอ่านลายมือผิด</p></div>
+  </div>
+  <div class="panel">
+    <ol class="steps">
+      <li><h3>ให้ AI อ่านรูปใบบันทึก</h3>
+        <p class="sub">กด <b>คัดลอกคำสั่ง</b> แล้วแนบรูปใบบันทึกใน ChatGPT, Gemini หรือ Claude วางคำสั่งแล้วส่ง จากนั้นคัดลอกคำตอบของ AI มาวางในขั้นที่ 2</p>
+        <textarea id="ai_prompt" readonly style="min-height:130px;margin-top:10px"></textarea>
+        <div class="actions" style="margin-top:8px"><button class="btn" id="ai_copy">คัดลอกคำสั่ง</button></div>
+      </li>
+      <li><h3>เลือกไฟล์ CSV หรือวางผลลัพธ์</h3>
+        <p class="sub">บรรทัดแรกของข้อมูลเป็นหัวตาราง ใช้แม่แบบ CSV จากเมนูข้อมูลการผลิตทั้งหมดได้</p>
+        <div class="drop" id="drop_zone" role="button" tabindex="0" aria-label="เลือกหรือลากไฟล์ CSV มาวาง"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v5h16v-5"/></svg><div><b>ลากไฟล์ CSV มาวางที่นี่ หรือคลิกเพื่อเลือกไฟล์</b><br><span class="muted">เลือกได้หลายไฟล์พร้อมกัน ระบบจะรวมเป็นตารางเดียวให้ตรวจทาน</span></div></div>
+        <p class="sub" style="margin:12px 0 0">หรือวางผลจาก AI / ตารางจาก Excel ในช่องนี้</p>
+        <textarea id="imp_text" placeholder="วางข้อมูลที่นี่" style="margin-top:6px"></textarea>
+        <div class="actions">
+          <button class="btn pri" id="imp_check">ตรวจข้อมูล</button>
+          <input type="file" id="imp_file" accept=".csv,.txt,text/csv" multiple hidden>
+        </div>
+        <div class="actions" style="margin-top:10px">
+          <span class="muted">ลองด้วยผลที่ AI ถอดจากใบบันทึกจริง:</span>
+          <button class="btn sm sample-chip" data-sample="1" aria-pressed="false">แผ่นที่ 1 (25–27 พ.ย.)<span class="sx" aria-hidden="true">✕</span></button>
+          <button class="btn sm sample-chip" data-sample="2" aria-pressed="false">แผ่นที่ 2 (28–30 พ.ย.)<span class="sx" aria-hidden="true">✕</span></button>
+          <button class="btn sm sample-chip" data-sample="3" aria-pressed="false">แผ่นที่ 3 (28–30 พ.ย. ฉบับมีแก้ไข)<span class="sx" aria-hidden="true">✕</span></button>
+        </div>
+      </li>
+      <li><h3>ตรวจทานและแก้ไขก่อนนำเข้า</h3>
+        <p class="sub">แก้ค่าในตารางได้โดยตรง ระบบจะตรวจซ้ำทันทีที่แก้</p>
+        <div id="imp_preview" style="margin-top:10px"><div class="empty">ยังไม่มีข้อมูล วางข้อมูลแล้วกด "ตรวจข้อมูล"</div></div>
+        <div class="actions" id="imp_actions" style="display:none">
+          <div class="seg">
+            <label><input type="radio" name="imp_mode" value="append" checked> เพิ่มต่อจากข้อมูลเดิม</label>
+            <label><input type="radio" name="imp_mode" value="replace"> แทนที่ข้อมูลเดิม</label>
+          </div>
+          <button class="btn pri" id="imp_go">นำเข้าข้อมูล</button>
+          <span class="muted">แถวที่ยังผิดจะเข้าไปในสถานะ "ต้องแก้ไข" และยังไม่นำไปคำนวณ</span>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===================== SEARCH ===================== -->
+<section class="tab" id="tab-search">
+  <div class="page-head">
+    <div><h1>ค้นหาข้อมูล</h1><p>เลือกวันที่เพื่อดูว่าวันนั้นผลิตอะไรบ้าง หรือพิมพ์เลขใบผลิต รายการสินค้า หรือคำในหมายเหตุ</p></div>
+  </div>
+  <div class="panel">
+    <div class="grid" style="grid-template-columns:minmax(0,220px) minmax(0,1fr) minmax(0,200px) auto;align-items:end" id="s_grid">
+      <label class="f">วันที่<input type="date" id="q_date"></label>
+      <label class="f">คำค้นหา<input type="search" id="q_text" placeholder="เช่น WO-015, P-101, AMS, เปลี่ยนเพลท, หยุดเครื่อง"></label>
+      <label class="f">สถานะ<select id="q_status"><option value="all">ทุกสถานะ</option><option value="error">ต้องแก้ไข</option><option value="warn">ควรตรวจสอบ</option><option value="ok">ผ่าน</option></select></label>
+      <button class="btn" id="q_clear">ล้างการค้นหา</button>
+    </div>
+    <div class="daybar" id="q_days" style="margin:14px 0 0" role="group" aria-label="วันที่ที่มีข้อมูล"></div>
+  </div>
+  <div id="q_summary"></div>
+  <div class="block">
+    <div class="block-header"><h2 class="block-title">ผลการค้นหา</h2><div class="block-opts" id="q_count"></div></div>
+    <div class="block-content"><p class="sub" style="margin-bottom:10px">กดเลขใบผลิตเพื่อดูวิธีคำนวณ OEE</p><div id="q_results"></div></div>
+  </div>
+</section>
+
+<!-- ===================== DATA ===================== -->
+<section class="tab" id="tab-data">
+  <div class="page-head">
+    <div><h1>ข้อมูลการผลิตทั้งหมด</h1><p>งานที่มีสถานะ "ต้องแก้ไข" ยังไม่ถูกนำไปคำนวณ OEE กด "แก้ไข" เพื่อแก้ตามที่ระบบแจ้ง</p></div>
+    <select id="d_filter" style="width:auto">
+      <option value="all">ทุกสถานะ</option><option value="error">ต้องแก้ไข</option><option value="warn">ควรตรวจสอบ</option><option value="ok">ผ่าน</option>
+    </select>
+  </div>
+  <div class="panel">
+    <div class="actions" style="margin-top:0">
+      <button class="btn pri" id="d_export">ดาวน์โหลดผลลัพธ์ (CSV)</button>
+      <button class="btn" id="d_copy">คัดลอกไปวางใน Excel</button>
+      <button class="btn" id="d_template">ดาวน์โหลดแม่แบบ CSV</button>
+      <button class="btn" id="d_sample">โหลดข้อมูลตัวอย่าง (แผ่น 1–2)</button>
+      <button class="btn danger" id="d_clear">ล้างข้อมูลทั้งหมด</button>
+    </div>
+    <div id="d_table" style="margin-top:16px"></div>
+  </div>
+</section>
+
+<!-- ===================== DASHBOARD ===================== -->
+<section class="tab" id="tab-dash">
+  <div class="page-head">
+    <div><h1>Dashboard OEE</h1><p id="fl_note">ประสิทธิผลโดยรวมของเครื่อง M-PT-088</p></div>
+    <div class="filters"><select id="fl_date" aria-label="ช่วงวันที่" hidden></select><select id="fl_fam" aria-label="กลุ่มสินค้า"></select><button class="btn dark" id="print_btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M6 14h12v7H6z"/></svg>พิมพ์รายงาน</button></div>
+  </div>
+  <div class="daybar" id="fl_days" role="group" aria-label="เลือกวันที่"></div>
+  <div class="kpi-grid" id="kpis"></div>
+  <div class="main-row">
+    <div class="block chart" id="blk_days">
+      <div class="block-header"><h2 class="block-title">OEE รายวัน</h2><div class="block-opts" id="c_days_sub"></div></div>
+      <div class="block-content"><div class="legend"><span><i style="background:var(--bar)"></i>OEE ของวัน</span><span><i style="background:var(--accent);height:3px"></i>เป้าหมาย</span></div><div id="c_days"></div></div>
+    </div>
+    <div class="side-cards" id="side"></div>
+  </div>
+  <div class="split-dash row-dash">
+    <div class="block" id="blk_loss">
+      <div class="block-header"><h2 class="block-title">เวลาหายไปไหน</h2><div class="block-opts">เวลาตามแผนแยกตามสาเหตุ</div></div>
+      <div class="block-content">
+        <div class="legend" style="justify-content:flex-start"><span><i style="background:var(--a)"></i>กระทบ A</span><span><i style="background:var(--p)"></i>กระทบ P</span><span><i style="background:var(--q)"></i>กระทบ Q</span><span><i style="background:var(--k)"></i>ได้งานจริง</span></div>
+        <div id="c_loss"></div>
+      </div>
+    </div>
+    <div class="block">
+      <div class="block-header"><h2 class="block-title">สิ่งที่ควรปรับปรุง</h2><div class="block-opts">สรุปจากข้อมูลอัตโนมัติ</div></div>
+      <div class="block-content"><ul class="insights" id="insights"></ul></div>
+    </div>
+  </div>
+  <div class="block" id="blk_fam">
+    <div class="block-header"><h2 class="block-title">แยกตามกลุ่มสินค้า</h2><div class="block-opts">ฐานเวลาต่อใบผลิต</div></div>
+    <div class="block-content" id="c_fam"></div>
+  </div>
+  <div class="block" id="blk_table">
+    <div class="block-header"><h2 class="block-title">ผลรายละเอียด</h2>
+      <div class="seg" id="tblmode"><label><input type="radio" name="tm" value="wo" checked> รายใบผลิต</label><label><input type="radio" name="tm" value="day"> รายวัน</label></div></div>
+    <div class="block-content"><p class="sub" style="margin-bottom:12px">กดเลขใบผลิตเพื่อดูวิธีคำนวณทีละขั้น หน่วยเวลาเป็นนาที</p><div id="c_table"></div></div>
+  </div>
+</section>
+
+<!-- ===================== SETTINGS ===================== -->
+<section class="tab" id="tab-settings">
+  <div class="page-head"><div><h1>ตั้งค่าการคำนวณ</h1><p>โรงงานยังไม่ได้ให้ค่าเหล่านี้มา ระบบจึงตั้งค่าเริ่มต้นไว้เป็นสมมติฐาน แก้ได้ตามข้อมูลจริง ผลทุกหน้าจะคำนวณใหม่ทันที</p></div></div>
+  <div class="panel">
+    <div class="grid g3">
+      <label class="f">ความเร็วมาตรฐานของเครื่อง (ม./นาที)<input type="number" id="s_std" min="1" step="1"><span class="muted" style="font-weight:400">ใช้คำนวณ Performance ค่าเริ่มต้น 60 คือค่าสูงสุดที่พบในใบบันทึก</span></label>
+      <label class="f">เป้าหมาย OEE (%)<input type="number" id="s_target" min="1" max="100" step="1"></label>
+      <label class="f">แจ้งเตือนเมื่อของเสียเกิน (%)<input type="number" id="s_ng" min="0" step="0.1"></label>
+      <label class="f">แจ้งเตือนเมื่อเวลา QC เกิน (นาที)<input type="number" id="s_qcw" min="1" step="1"></label>
+      <label class="f">ฐานเวลาตามแผน
+        <select id="s_basis"><option value="wo">ต่อใบผลิต: เริ่มงานถึงพิมพ์เสร็จ</option><option value="shift">ต่อกะ: เวลากะลบเวลาพัก</option></select></label>
+      <label class="chk" style="align-self:end"><input type="checkbox" id="s_qc"> นับเวลา QC เป็นเวลาสูญเสีย</label>
+    </div>
+    <div class="grid g3" id="s_shiftbox" style="margin-top:14px">
+      <label class="f">เวลาเริ่มกะ<input type="time" id="s_ss"></label>
+      <label class="f">เวลาเลิกกะ<input type="time" id="s_se"></label>
+      <label class="f">เวลาพักตามแผน (นาที)<input type="number" id="s_brk" min="0" step="5"></label>
+    </div>
+    <div class="actions"><button class="btn" id="s_reset">คืนค่าเริ่มต้น</button><span class="muted" id="s_saved"></span></div>
+  </div>
+</section>
+
+<!-- ===================== HELP ===================== -->
+<section class="tab" id="tab-help">
+  <div class="page-head"><div><h1>คู่มือการใช้งานฉบับย่อ</h1><p>ระบบนี้ใช้แทนใบรายงานยอดการผลิตประจำวันแบบกระดาษ ตั้งแต่บันทึกข้อมูล ตรวจความถูกต้อง คำนวณ OEE ไปจนถึงสรุปสิ่งที่ควรปรับปรุง</p></div></div>
+  <div class="panel help">
+    <h3 style="margin-top:0">ลองใช้งานทันที</h3>
+    <ol>
+      <li>ไปที่เมนู <b>ข้อมูลการผลิตทั้งหมด</b> แล้วกด <b>โหลดข้อมูลตัวอย่าง</b> (ข้อมูลจริงจากใบบันทึกแผ่นที่ 1–2)</li>
+      <li>ไปที่เมนู <b>Dashboard OEE</b> เพื่อดูผล กดเลขใบผลิตในตารางล่างสุดเพื่อดูวิธีคำนวณทีละขั้น</li>
+      <li>ลองนำเข้าข้อมูลชุดใหม่ที่เมนู <b>นำเข้าจากรูป/ไฟล์</b> ด้วยปุ่มแผ่นที่ 3 เพื่อดูว่าระบบจับข้อมูลผิดได้อย่างไร</li>
+    </ol>
+    <h3>ใช้กับข้อมูลชุดใหม่</h3>
+    <ul>
+      <li><b>พนักงานหน้าเครื่อง:</b> กรอกที่เมนู <b>บันทึกงานพิมพ์</b> ทีละใบผลิต ใช้บนแท็บเล็ตหรือมือถือได้</li>
+      <li><b>มีใบบันทึกกระดาษเดิม:</b> เมนู <b>นำเข้าจากรูป/ไฟล์</b> คัดลอกคำสั่งไปให้ AI อ่านรูป แล้ววางผล ตรวจทาน และนำเข้า</li>
+      <li><b>มีข้อมูลใน Excel:</b> ดาวน์โหลดแม่แบบ CSV จากเมนู <b>ข้อมูลการผลิตทั้งหมด</b> กรอกให้ตรงคอลัมน์ แล้วคัดลอกตารางมาวาง หรือเลือกไฟล์ .csv</li>
+      <li>ข้อมูลเก็บไว้ในเบราว์เซอร์ของเครื่องที่ใช้ ถ้าจะย้ายเครื่องให้ดาวน์โหลดผลลัพธ์ แล้วนำเข้าที่เครื่องใหม่</li>
+    </ul>
+    <h3>สูตรที่ใช้</h3>
+    <div class="formula">เวลาตามแผน      = พิมพ์เสร็จ − QC เริ่ม      (ถ้าไม่นับ QC เป็นเวลาสูญเสีย: พิมพ์เสร็จ − QC เสร็จ)
+เวลาเดินเครื่อง  = (พิมพ์เสร็จ − เริ่มพิมพ์) − เวลาหยุดเครื่อง
+Availability (A) = เวลาเดินเครื่อง ÷ เวลาตามแผน
+Performance (P)  = ความเร็วจริง ÷ ความเร็วมาตรฐาน
+Quality (Q)      = OK ÷ (OK + NG)
+OEE              = A × P × Q
+
+รวมหลายใบผลิต:   A = ΣRun ÷ ΣPlanned   P = Σ(Run × Speed) ÷ (ΣRun × มาตรฐาน)   Q = ΣOK ÷ Σ(OK + NG)
+ฐานต่อกะ:         เวลาตามแผนของวัน = เวลากะ − เวลาพัก เวลาที่ไม่มีงานนับเป็น "ไม่มีงาน/ว่างในกะ"</div>
+    <h3>การตรวจข้อมูลอัตโนมัติ</h3>
+    <ul>
+      <li><span class="badge b-err">✕ ต้องแก้ไข</span> ยังไม่นำไปคำนวณ: ช่องจำเป็นว่าง, รูปแบบเวลาหรือตัวเลขผิด, ค่ามีเครื่องหมาย ?, ลำดับเวลาผิด เช่น เริ่มพิมพ์ก่อน QC เสร็จ, เลขใบผลิตซ้ำ, เวลาพิมพ์ซ้อนกับงานอื่นบนเครื่องเดียวกัน, เวลาหยุดเครื่องมากกว่าเวลาพิมพ์</li>
+      <li><span class="badge b-warn">! ควรตรวจสอบ</span> คำนวณแต่แจ้งเตือน: ต้นฉบับมีการขีดฆ่าแก้ไข, หมายเหตุมีค่าประมาณ (~), ความเร็วสูงกว่ามาตรฐาน, ของเสียหรือเวลา QC เกินเกณฑ์</li>
+    </ul>
+    <h3>สมมติฐานและข้อจำกัด</h3>
+    <ul>
+      <li>ความเร็วมาตรฐาน 60 ม./นาที เป็นค่าสมมติจากค่าสูงสุดที่พบในใบบันทึก ถ้าโรงงานมีค่าจากผู้ผลิตเครื่อง แก้ได้ที่เมนู <b>ตั้งค่าการคำนวณ</b></li>
+      <li>ความเร็วในใบบันทึกถือเป็นความเร็วเฉลี่ยขณะเดินเครื่อง และยอดผลิตเป็นชิ้น จึงคำนวณ Performance จากอัตราส่วนความเร็ว</li>
+      <li>ใบบันทึกไม่มีเวลากะ จึงใช้ฐานต่อใบผลิตเป็นค่าเริ่มต้น ถ้าต้องการรวมเวลาว่างระหว่างงาน ให้เปลี่ยนเป็นฐานต่อกะ</li>
+      <li>เวลาหยุดเครื่องอ่านจากช่องหยุดเครื่อง หรือจากหมายเหตุรูปแบบ "หยุดเครื่อง X นาที" ส่วน "เปลี่ยนเพลท" ไม่ระบุนาที จึงนับรวมในช่วง QC เสร็จถึงเริ่มพิมพ์</li>
+      <li>ใบบันทึกแผ่นที่ 2 และ 3 เป็นวันเดียวกันแต่ข้อมูลไม่ตรงกัน ถ้านำเข้าพร้อมกันระบบจะแจ้งเลขใบผลิตซ้ำ ให้เลือกเก็บฉบับที่ถูกต้อง</li>
+      <li>ไม่รองรับงานที่ข้ามเที่ยงคืน และข้อมูลเก็บในเบราว์เซอร์ของแต่ละเครื่อง ไม่ใช่ฐานข้อมูลกลาง</li>
+      <li>AI อ่านลายมืออาจผิด ต้องตรวจทานในขั้นที่ 3 ของการนำเข้าทุกครั้ง</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+</main>
+</div>
+
+<dialog id="dlg"><div class="dh"><b id="dlg_t"></b><button class="btn sm" id="dlg_x">ปิด</button></div><div class="db" id="dlg_b"></div><div class="df" id="dlg_f"></div></dialog>
+<div id="loading" hidden><div><div class="spin"></div>กำลังโหลดข้อมูลจาก Google Sheet...</div></div>
+<div id="tip"></div>
+<div id="toast"></div>
+
+<script>
+"use strict";
+/* ---------- embedded sample data (AI transcription of the 3 check sheets) ---------- */
+const SAMPLES = {"1": "วันที่,เลขที่ใบผลิต,รายการ,QC เริ่ม,QC สิ้นสุด,พิมพ์เริ่ม,พิมพ์สิ้นสุด,OK,NG,SPEED,หยุดเครื่อง (นาที),หมายเหตุ,หมายเหตุการถอดข้อมูล\n25-11-69,WO-001,P-101,08:00,08:15,08:20,09:30,980,5,45,,-,\n25-11-69,WO-002,P-102,09:40,09:55,10:00,11:20,1250,8,50,,เปลี่ยนเพลท,\n25-11-69,WO-003,L8AA-1,11:30,11:45,11:50,13:10,1560,12,55,,-,\n26-11-69,WO-004,P-201,08:00,08:10,08:15,09:05,620,3,42,,-,\n26-11-69,WO-005,P-202,09:15,09:30,09:35,10:50,1440,8,55,,หยุดเครื่อง 5 นาที,\n26-11-69,WO-006,AMS-01,11:05,11:20,11:25,12:40,800,0,50,,-,\n26-11-69,WO-007,AMS-02,13:10,13:25,13:30,14:50,1250,5,55,,เปลี่ยนเพลท,\n27-11-69,WO-008,P-103,08:00,08:15,08:20,09:40,1160,8,50,,-,\n27-11-69,WO-009,L8AA-2,09:50,10:05,10:10,11:30,1320,5,60,,-,\n27-11-69,WO-010,P-301,11:40,11:55,12:00,13:05,980,0,50,,หยุดเครื่อง 5 นาที,\n27-11-69,WO-011,AMS-03,13:20,13:35,13:40,14:55,1440,3,55,,-,\n27-11-69,WO-012,P-302,15:05,15:20,15:25,16:30,1250,5,45,,เปลี่ยนเพลท,\n", "2": "วันที่,เลขที่ใบผลิต,รายการ,QC เริ่ม,QC สิ้นสุด,พิมพ์เริ่ม,พิมพ์สิ้นสุด,OK,NG,SPEED,หยุดเครื่อง (นาที),หมายเหตุ,หมายเหตุการถอดข้อมูล\n28-11-69,WO-013,P-104,08:00,08:15,08:20,09:25,1200,6,50,,-,\n28-11-69,WO-014,P-105,09:35,09:50,10:00,11:10,1440,,55,,เปลี่ยนเพลท,ช่อง NG ว่างในต้นฉบับ\n28-11-69,WO-015,L8AA-3,11:25,11:40,11:50,12:50,980,4,,,-,ช่อง SPEED ว่างในต้นฉบับ\n28-11-69,WO-016,AMS-04,13:05,13:20,13:30,14:35,1250,7,50,,,\n29-11-69,WO-017,P-203,08:00,08:10,08:15,09:20,1320,5,52,,-,\n29-11-69,WO-018,P-204,09:30,09:45,09:50,10:55,1440,10,55,,หยุดเครื่อง 7 นาที (เคลียร์เศษฟิล์ม),\n29-11-69,WO-019,L8AA-4,11:10,11:25,11:30,12:40,1160,,50,,เปลี่ยนเพลท,ช่อง NG ว่างในต้นฉบับ\n29-11-69,WO-020,AMS-05,13:00,13:15,13:20,14:30,1320,6,55,,-,\n30-11-69,WO-021,P-205,08:00,08:15,08:20,09:35,1250,5,50,,-,\n30-11-69,WO-022,P-206,09:45,10:00,10:05,11:10,980,3,,,เปลี่ยนเพลท,ช่อง SPEED ว่างในต้นฉบับ\n30-11-69,WO-023,L8AA-5,11:25,11:40,11:45,12:55,1440,8,55,,-,\n30-11-69,WO-024,AMS-06,13:10,13:25,13:30,14:40,1160,2,52,,-,\n", "3": "วันที่,เลขที่ใบผลิต,รายการ,QC เริ่ม,QC สิ้นสุด,พิมพ์เริ่ม,พิมพ์สิ้นสุด,OK,NG,SPEED,หยุดเครื่อง (นาที),หมายเหตุ,หมายเหตุการถอดข้อมูล\n28-11-69,WO-013,P-104,08:00,08:12,08:20,09:35,1240,7,50,,-,\n28-11-69,WO-014,AMS-04,09:40,09:55,10:00,11:05,980,6,45,,เปลี่ยนเพลท,\n28-11-69,WO-015,L8AA-3,11:20,11:35,11:40,13:05,1520,14,55,,-,OK ขีดฆ่าแก้จาก 1500 เป็น 1520\n28-11-69,WO-016,P-203,13:15,13:30,13:40,15:00,1320,9,50,,หยุดเครื่อง 10 นาที (จัดแนวสี),NG ขีดฆ่าแก้จาก 8 เป็น 9\n29-11-69,WO-017,P-304,08:05,09:20,08:30,09:50,1280,4,55,,-,\n29-11-69,WO-018,AMS-05,10:05,10:20,10:25,11:40,1050,11,52,,-,SPEED ขีดฆ่าแก้จาก 50 เป็น 52\n29-11-69,WO-019,L8AA-4,11:55,—,12:00,13:20,1440,10,55,,QC กลับมาตรวจช้า ~5 นาที,ช่อง QC สิ้นสุดเขียนเป็นขีด / รหัสรายการเขียนไม่ชัด อ่านเป็น L8AA-4\n29-11-69,WO-020,P-105,13:25,13:40,13:45,14:55,1160,5,50,,เปลี่ยนเพลท,\n30-11-69,WO-021,AMS-06,08:00,08:10,08:15,09:25,980,3?,45,,-,ช่อง NG เขียนว่า 3?\n30-11-69,WO-022,P-204,09:37,09:55,10:00,11:25,1260,12,55,,หยุดเครื่อง 5 นาที (ล้างลูกกลิ้ง),เวลา QC เริ่มเขียนทับ (09:3? เป็น 09:37) อ่านไม่ชัด\n30-11-69,WO-023,L8AA-5,11:40,11:55,12:00,—,—,—,—,,รอวัตถุดิบ (ฟิล์ม),งานยังไม่จบ\n"};
+
+/* ---------- constants ---------- */
+const STORE_KEY = "oee_mpt088_v1";
+const DEFAULT_SETTINGS = {stdSpeed:60, targetOEE:85, ngWarnPct:1.0, qcWarnMin:20, basis:"wo", qcAsLoss:true, shiftStart:"08:00", shiftEnd:"17:00", breakMin:60};
+const FIELDS = [
+  {k:"date",       th:"วันที่",              al:["วันที่","วัน/เดือน/ปี","date"]},
+  {k:"wo",         th:"เลขที่ใบผลิต",        al:["เลขที่ใบผลิต","ใบผลิต","wo","workorder"]},
+  {k:"item",       th:"รายการ",              al:["รายการ","item","product","สินค้า"]},
+  {k:"qcStart",    th:"QC เริ่ม",            al:["qcเริ่ม","เวลาqcเริ่ม","qcstart"]},
+  {k:"qcEnd",      th:"QC สิ้นสุด",          al:["qcสิ้นสุด","เวลาqcสิ้นสุด","qcend"]},
+  {k:"printStart", th:"พิมพ์เริ่ม",          al:["พิมพ์เริ่ม","เริ่มพิมพ์","printstart"]},
+  {k:"printEnd",   th:"พิมพ์สิ้นสุด",        al:["พิมพ์สิ้นสุด","พิมพ์เสร็จ","printend"]},
+  {k:"ok",         th:"OK",                  al:["ok"]},
+  {k:"ng",         th:"NG",                  al:["ng"]},
+  {k:"speed",      th:"SPEED",               al:["speed","ความเร็ว"]},
+  {k:"stopMin",    th:"หยุดเครื่อง (นาที)",  al:["หยุดเครื่อง","stop","downtime"]},
+  {k:"remark",     th:"หมายเหตุ",            al:["หมายเหตุ","remark"]},
+  {k:"srcNote",    th:"หมายเหตุการถอดข้อมูล", al:["หมายเหตุการถอดข้อมูล","note","transcriptionnote"]}
+];
+const TIME_FIELDS = [["qcStart","QC เริ่ม"],["qcEnd","QC สิ้นสุด"],["printStart","เริ่มพิมพ์"],["printEnd","พิมพ์เสร็จ"]];
+const LOSS_LABEL = {qc:"ตรวจ QC ก่อนพิมพ์", setup:"เตรียมเครื่อง/เปลี่ยนเพลท", stop:"เครื่องหยุดระหว่างพิมพ์", idle:"ไม่มีงาน/ว่างในกะ", speed:"เดินเครื่องช้ากว่ามาตรฐาน", qual:"ผลิตของเสีย (NG)", eff:"เวลาที่ได้งานดีเต็มประสิทธิภาพ (= OEE)"};
+
+const AI_PROMPT = `อ่านรูปใบ "รายงานยอดการผลิตประจำวัน" ที่แนบมา แล้วแปลงเป็น CSV ตามกติกานี้อย่างเคร่งครัด
+1) บรรทัดแรกต้องเป็นหัวตารางนี้เท่านั้น:
+วันที่,เลขที่ใบผลิต,รายการ,QC เริ่ม,QC สิ้นสุด,พิมพ์เริ่ม,พิมพ์สิ้นสุด,OK,NG,SPEED,หยุดเครื่อง (นาที),หมายเหตุ,หมายเหตุการถอดข้อมูล
+2) หนึ่งแถวต่อหนึ่งใบผลิต เรียงตามที่ปรากฏในรูป
+3) วันที่เขียนตามรูป เช่น 25-11-69 และเวลาใช้รูปแบบ HH:MM
+4) ตัวเลขห้ามใส่จุลภาคคั่นหลักพัน (เขียน 1250 ไม่ใช่ 1,250)
+5) ช่องที่ว่างในรูปให้เว้นว่าง ช่องที่เขียนเป็นขีดให้ใส่ — ห้ามเดาค่าเอง
+6) ถ้าอ่านไม่ชัดหรือในรูปมีเครื่องหมาย ? ให้คง ? ไว้ในค่านั้น
+7) ถ้ามีการขีดฆ่าแก้ไข ให้ใส่ค่าสุดท้ายในช่อง และเขียนในคอลัมน์ "หมายเหตุการถอดข้อมูล" เช่น "OK ขีดฆ่าแก้จาก 1500 เป็น 1520"
+8) "หยุดเครื่อง (นาที)" ใส่เป็นตัวเลข ถ้าหมายเหตุระบุว่าหยุดเครื่องกี่นาที ถ้าไม่ระบุให้เว้นว่าง
+9) ถ้าข้อความมีจุลภาค ให้ครอบด้วยเครื่องหมาย "..."
+ตอบเป็น CSV ล้วน ไม่ต้องมีคำอธิบายอื่น`;
+
+/* ---------- state ---------- */
+let state = load();
+let analysis = null;
+let staged = null;
+
+function load(){
+  try{ const s = JSON.parse(localStorage.getItem(STORE_KEY)); if(s && Array.isArray(s.records)) return {records:s.records, settings:Object.assign({},DEFAULT_SETTINGS,s.settings||{})}; }catch(e){}
+  return {records:[], settings:Object.assign({},DEFAULT_SETTINGS)};
+}
+let _saveWarned = false;
+function save(){
+  try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); _saveWarned = false; }
+  catch(e){ if(!_saveWarned && !GAS){ _saveWarned = true; setTimeout(()=>toast("พื้นที่เก็บข้อมูลในเบราว์เซอร์เต็ม ข้อมูลล่าสุดยังไม่ถูกบันทึก ดาวน์โหลดผลลัพธ์ (CSV) เก็บไว้ แล้วล้างข้อมูลเก่าออกบางส่วน"),50); } }
+  syncToServer();
+}
+
+/* ---------- Google Apps Script sync (active only when served by Apps Script) ---------- */
+const GAS = (()=>{ try{ return (typeof google!=="undefined" && google.script && google.script.run) ? google.script.run : null; }catch(e){ return null; } })();
+let _serverReady = !GAS, _lastSynced = null, _syncT = null, _syncing = false;
+function setSync(kind, msg){
+  const el = document.getElementById("sync"); if(!el) return;
+  el.hidden = false; el.className = "sync" + (kind==="ok"?" ok":kind==="err"?" err":"");
+  el.textContent = kind==="ok" ? "☁ บันทึกลง Google Sheet แล้ว" + (msg?" "+msg:"") : kind==="err" ? "⚠ บันทึกลง Google Sheet ไม่สำเร็จ" : "☁ กำลังบันทึก...";
+  if(kind==="err" && msg) el.title = msg;
+}
+function syncToServer(){
+  if(!GAS || !_serverReady) return;
+  const js = JSON.stringify(state);
+  if(js === _lastSynced) return;
+  clearTimeout(_syncT); setSync("pending");
+  _syncT = setTimeout(()=>{
+    let res = []; try{ res = exportRows(); }catch(e){}
+    _syncing = true;
+    GAS.withSuccessHandler(r=>{ _syncing=false; _lastSynced = js; const d=new Date(); setSync("ok", String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")); if(JSON.stringify(state)!==js) syncToServer(); })
+       .withFailureHandler(err=>{ _syncing=false; setSync("err", err && err.message); toast("บันทึกลง Google Sheet ไม่สำเร็จ ข้อมูลยังอยู่ในเครื่องนี้ จะลองใหม่เมื่อมีการแก้ไขครั้งถัดไป"); })
+       .saveState(js, JSON.stringify(res));
+  }, 700);
+}
+function applyServerState(r){
+  if(r && r.state){ state = {records: Array.isArray(r.state.records)?r.state.records:[], settings: Object.assign({}, DEFAULT_SETTINGS, r.state.settings||{})}; }
+  _lastSynced = JSON.stringify(state);
+  if(r && r.url){ const a=document.getElementById("sheet_link"); a.href=r.url; a.hidden=false; }
+}
+function pullFromServer(){
+  if(!GAS || !_serverReady || _syncing || _syncT && JSON.stringify(state)!==_lastSynced) return;
+  if(document.querySelector("dialog[open]")) return;
+  GAS.withSuccessHandler(r=>{
+    if(!r || !r.state) return;
+    const incoming = JSON.stringify({records:r.state.records||[], settings:Object.assign({},DEFAULT_SETTINGS,r.state.settings||{})});
+    if(incoming === _lastSynced) return;
+    applyServerState(r); try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+    loadSettingsUI(); refresh(); toast("อัปเดตข้อมูลล่าสุดจาก Google Sheet แล้ว");
+  }).getState();
+}
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+const EMPTY_MARKS = new Set(["","-","–","—","--"]);
+function clean(v){ const s = String(v==null?"":v).trim(); return EMPTY_MARKS.has(s) ? "" : s; }
+const pct = (x,d=1) => (x==null||!isFinite(x)) ? "–" : (x*100).toFixed(d)+"%";
+const n0 = x => (x==null||!isFinite(x)) ? "–" : Math.round(x).toLocaleString("th-TH");
+const n1 = x => (x==null||!isFinite(x)) ? "–" : (Math.round(x*10)/10).toLocaleString("th-TH");
+const hhmm = m => m==null ? "–" : String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const norm = s => String(s||"").toLowerCase().replace(/[\s()\.\/_\-:]/g,"");
+function toast(msg){ const t=$("toast"); t.textContent=msg; t.style.display="block"; clearTimeout(toast._t); toast._t=setTimeout(()=>t.style.display="none",2800); }
+
+function parseTime(s){
+  const m = String(s).trim().match(/^(\d{1,2})[:.](\d{2})$/);
+  if(!m) return null; const h=+m[1], mi=+m[2];
+  if(h>23||mi>59) return null; return h*60+mi;
+}
+function parseDate(s){
+  s = String(s).trim(); let d,mo,y,m;
+  if((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))){ y=+m[1]; mo=+m[2]; d=+m[3]; }
+  else if((m = s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2}|\d{4})$/))){ d=+m[1]; mo=+m[2]; y=+m[3]; if(y<100) y += 2500; }
+  else return null;
+  if(y>2400) y -= 543;                      // พ.ศ. -> ค.ศ.
+  const dt = new Date(Date.UTC(y,mo-1,d));
+  if(dt.getUTCFullYear()!==y || dt.getUTCMonth()!==mo-1 || dt.getUTCDate()!==d) return null;
+  const iso = y+"-"+String(mo).padStart(2,"0")+"-"+String(d).padStart(2,"0");
+  return {iso, be:String(d).padStart(2,"0")+"/"+String(mo).padStart(2,"0")+"/"+(y+543)};
+}
+function parseCount(s){
+  const c = clean(s);
+  if(!c) return {empty:true};
+  if(c.includes("?")) return {err:`ค่า "${c}" มีเครื่องหมาย ? (ไม่แน่นอน)`};
+  const t = c.replace(/[,\s]/g,"");
+  if(!/^\d+(\.\d+)?$/.test(t)) return {err:`ค่า "${c}" ไม่ใช่ตัวเลข`};
+  return {v:+t};
+}
+function family(item){ const s=String(item||"").toUpperCase().trim(); const m=s.match(/^([A-Z0-9]+?)-/); return m?m[1]:(s||"อื่น ๆ"); }
+
+/* ---------- validation & calculation ---------- */
+function parseRecord(r, S){
+  const p = {}, iss = [];
+  const E=(f,m)=>iss.push({lv:"error",f,m}), W=(f,m)=>iss.push({lv:"warn",f,m});
+  const ds = clean(r.date);
+  if(!ds) E("date","ไม่ได้กรอกวันที่"); else { p.date=parseDate(ds); if(!p.date) E("date",`รูปแบบวันที่ไม่ถูกต้อง "${ds}"`); }
+  p.wo = clean(r.wo).toUpperCase(); if(!p.wo) E("wo","ไม่ได้กรอกเลขที่ใบผลิต");
+  p.item = clean(r.item); if(!p.item) E("item","ไม่ได้กรอกรายการ");
+  for(const [k,lab] of TIME_FIELDS){
+    const s = clean(r[k]); p[k]=null;
+    if(!s){ E(k,`ไม่ได้กรอกเวลา ${lab}`); continue; }
+    const t = parseTime(s); if(t==null) E(k,`เวลา ${lab} "${s}" ไม่ถูกต้อง`); else p[k]=t;
+  }
+  if(p.qcStart!=null && p.qcEnd!=null && p.qcEnd<p.qcStart) E("qcEnd","เวลา QC สิ้นสุดอยู่ก่อนเวลา QC เริ่ม");
+  if(p.qcEnd!=null && p.printStart!=null && p.printStart<p.qcEnd) E("printStart",`เริ่มพิมพ์ (${hhmm(p.printStart)}) ก่อน QC ตรวจเสร็จ (${hhmm(p.qcEnd)})`);
+  if(p.printStart!=null && p.printEnd!=null && p.printEnd<=p.printStart) E("printEnd","เวลาพิมพ์เสร็จไม่อยู่หลังเวลาเริ่มพิมพ์");
+  for(const [k,lab] of [["ok","OK"],["ng","NG"]]){
+    const c = parseCount(r[k]);
+    if(c.empty) E(k,`ไม่ได้กรอกจำนวน ${lab}${k==="ng"?" (ถ้าไม่มีของเสียให้ใส่ 0)":""}`);
+    else if(c.err) E(k,`${lab}: ${c.err}`);
+    else if(!Number.isInteger(c.v)) E(k,`${lab} ต้องเป็นจำนวนเต็ม`);
+    else p[k]=c.v;
+  }
+  const sp = parseCount(r.speed);
+  if(sp.empty) E("speed","ไม่ได้กรอก SPEED"); else if(sp.err) E("speed","SPEED: "+sp.err);
+  else if(sp.v<=0) E("speed","SPEED ต้องมากกว่า 0"); else { p.speed=sp.v; if(sp.v>S.stdSpeed) W("speed",`SPEED ${sp.v} สูงกว่าความเร็วมาตรฐาน ${S.stdSpeed} (ตรวจค่ามาตรฐานในหน้าตั้งค่า)`); }
+  const remark = clean(r.remark); p.remark = remark;
+  const st = clean(r.stopMin); p.stop = 0; p.stopReason = "";
+  const rm = remark.match(/หยุดเครื่อง\s*~?\s*(\d+)\s*นาที/);
+  const rr = remark.match(/\(([^)]+)\)/); if(rr) p.stopReason = rr[1];
+  if(st){ const c=parseCount(st); if(c.err||c.empty) E("stopMin","เวลาหยุดเครื่อง: "+(c.err||"")); else p.stop=c.v; }
+  else if(rm) p.stop = +rm[1];
+  else if(/หยุดเครื่อง/.test(remark)) W("remark","หมายเหตุระบุว่าหยุดเครื่องแต่ไม่ระบุจำนวนนาที");
+  p.plate = /เปลี่ยนเพล[ทต]/.test(remark);
+  if(/[~?]/.test(remark)) W("remark",`หมายเหตุมีค่าประมาณ/ไม่แน่นอน: "${remark}"`);
+  const note = clean(r.srcNote); if(note) W("srcNote","ต้นฉบับ: "+note);
+  if(!iss.some(i=>i.lv==="error")){
+    if(p.ok+p.ng===0) E("ok","OK + NG เป็น 0 ไม่สามารถคำนวณคุณภาพได้");
+    else{
+      const c = calc(p,S);
+      if(c.run<=0) E("stopMin","เวลาหยุดเครื่องมากกว่าหรือเท่ากับเวลาพิมพ์");
+      else{
+        p.c = c;
+        if(c.ngPct*100 > S.ngWarnPct) W("ng",`ของเสีย ${pct(c.ngPct,2)} สูงกว่าเกณฑ์ ${S.ngWarnPct}%`);
+        if(c.qcMin > S.qcWarnMin) W("qcEnd",`เวลา QC ${c.qcMin} นาที นานกว่าเกณฑ์ ${S.qcWarnMin} นาที`);
+      }
+    }
+  }
+  return {p, iss};
+}
+function calc(p,S){
+  const qcMin = p.qcEnd-p.qcStart, setup = p.printStart-p.qcEnd, gross = p.printEnd-p.printStart, run = gross-p.stop;
+  const planned = p.printEnd - (S.qcAsLoss ? p.qcStart : p.qcEnd);
+  const A = run/planned, P = p.speed/S.stdSpeed, Q = p.ok/(p.ok+p.ng);
+  return {qcMin, setup, gross, run, planned, A, P, Q, oee:A*P*Q, ngPct:p.ng/(p.ok+p.ng),
+    loss:{qc:S.qcAsLoss?qcMin:0, setup, stop:p.stop, speed:run*(1-P), qual:run*P*(1-Q), eff:run*P*Q}};
+}
+function analyzeList(records, S){
+  const rows = records.map(r => Object.assign({r}, parseRecord(r,S)));
+  const byWo = {};
+  rows.forEach(x=>{ if(x.p.wo) (byWo[x.p.wo] = byWo[x.p.wo]||[]).push(x); });
+  Object.values(byWo).forEach(g=>{ if(g.length>1) g.forEach(x=>x.iss.push({lv:"error",f:"wo",m:`เลขที่ใบผลิต ${x.p.wo} ซ้ำกัน ${g.length} รายการ (ข้อมูลไม่ตรงกัน ต้องเลือกเก็บรายการที่ถูกต้อง)`})); });
+  const byDay = {};
+  rows.forEach(x=>{ if(x.p.date && x.p.printStart!=null && x.p.printEnd!=null && x.p.printEnd>x.p.printStart) (byDay[x.p.date.iso]=byDay[x.p.date.iso]||[]).push(x); });
+  Object.values(byDay).forEach(g=>{
+    for(let i=0;i<g.length;i++) for(let j=i+1;j<g.length;j++){
+      const a=g[i].p, b=g[j].p;
+      if(a.wo!==b.wo && a.printStart<b.printEnd && b.printStart<a.printEnd){
+        g[i].iss.push({lv:"error",f:"printStart",m:`ช่วงเวลาพิมพ์ซ้อนกับ ${b.wo} (${hhmm(b.printStart)}–${hhmm(b.printEnd)}) ทั้งที่ใช้เครื่องเดียวกัน`});
+        g[j].iss.push({lv:"error",f:"printStart",m:`ช่วงเวลาพิมพ์ซ้อนกับ ${a.wo} (${hhmm(a.printStart)}–${hhmm(a.printEnd)}) ทั้งที่ใช้เครื่องเดียวกัน`});
+      }
+    }
+  });
+  rows.forEach(x=>{ x.status = x.iss.some(i=>i.lv==="error") ? "error" : x.iss.length ? "warn" : "ok"; if(x.status==="error") x.p.c=null; });
+  return rows;
+}
+function aggregate(rows, S, useShift){
+  const a = {n:0, planned:0, run:0, runSpeed:0, ok:0, ng:0, loss:{qc:0,setup:0,stop:0,idle:0,speed:0,qual:0,eff:0}, plates:0, days:0};
+  const days = {};
+  rows.forEach(x=>{ (days[x.p.date.iso]=days[x.p.date.iso]||[]).push(x); });
+  const shiftMin = Math.max(0,(parseTime(S.shiftEnd)||0)-(parseTime(S.shiftStart)||0)-(+S.breakMin||0));
+  for(const g of Object.values(days)){
+    let pw = 0;
+    g.forEach(x=>{ const c=x.p.c; a.n++; pw+=c.planned; a.run+=c.run; a.runSpeed+=c.run*x.p.speed; a.ok+=x.p.ok; a.ng+=x.p.ng; if(x.p.plate) a.plates++;
+      for(const k of ["qc","setup","stop","speed","qual","eff"]) a.loss[k]+=c.loss[k]; });
+    if(useShift && shiftMin>pw){ a.loss.idle += shiftMin-pw; a.planned += shiftMin; } else a.planned += pw;
+    a.days++;
+  }
+  a.A = a.planned ? a.run/a.planned : null;
+  a.P = a.run ? a.runSpeed/(a.run*S.stdSpeed) : null;
+  a.Q = (a.ok+a.ng) ? a.ok/(a.ok+a.ng) : null;
+  a.oee = (a.A!=null&&a.P!=null&&a.Q!=null) ? a.A*a.P*a.Q : null;
+  return a;
+}
+function refresh(){
+  analysis = analyzeList(state.records, state.settings);
+  save();
+  const fw = clean($("f_wo").value).toUpperCase();
+  if(!fw || state.records.some(r=>clean(r.wo).toUpperCase()===fw)) $("f_wo").value = nextWO();
+  renderCounters(); renderRecent(); renderData(); renderDash(); renderSearch(); refreshItemList(); formPreview();
+  if(staged) renderStaged();
+}
+
+/* ---------- counters ---------- */
+function statusBadge(s){ return s==="error" ? '<span class="badge b-err">✕ ต้องแก้ไข</span>' : s==="warn" ? '<span class="badge b-warn">! ควรตรวจสอบ</span>' : '<span class="badge b-ok">✓ ผ่าน</span>'; }
+function renderCounters(){
+  const e = analysis.filter(x=>x.status==="error").length, w = analysis.filter(x=>x.status==="warn").length;
+  $("counters").innerHTML = `<span class="badge b-info">${analysis.length} ใบผลิต</span>`+
+    (e?`<span class="badge b-err">✕ ต้องแก้ไข ${e}</span>`:"")+(w?`<span class="badge b-warn">! ควรตรวจสอบ ${w}</span>`:"");
+}
+
+/* ---------- tabs ---------- */
+document.querySelectorAll("#tabs button").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
+function showTab(t){
+  document.querySelectorAll("#tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+  document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("on",s.id==="tab-"+t));
+  const b = document.querySelector(`#tabs button[data-tab="${t}"]`); if(b) $("crumb_now").textContent = b.textContent.trim();
+  document.body.classList.remove("nav-open");
+  window.scrollTo(0,0);
+  if(t==="dash") renderDash();
+  if(t==="search") renderSearch();
+}
+$("menu_btn").addEventListener("click",()=>document.body.classList.toggle("nav-open"));
+$("scrim").addEventListener("click",()=>document.body.classList.remove("nav-open"));
+function setTheme(th){
+  document.documentElement.dataset.theme = th;
+  try{ localStorage.setItem("oee_theme", th); }catch(e){}
+  $("th_dark").classList.toggle("on", th==="dark"); $("th_light").classList.toggle("on", th!=="dark");
+}
+$("th_dark").addEventListener("click",()=>setTheme("dark"));
+$("th_light").addEventListener("click",()=>setTheme("light"));
+$("th_dark").classList.toggle("on", document.documentElement.dataset.theme==="dark");
+$("th_light").classList.toggle("on", document.documentElement.dataset.theme!=="dark");
+(()=>{ const d=new Date(); $("today").textContent = d.toLocaleDateString("th-TH",{weekday:"short",day:"numeric",month:"short",year:"numeric"}); })();
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-go]"); if(!b) return; const el=$(b.dataset.go); if(el) el.scrollIntoView({behavior:"smooth",block:"start"}); });
+
+/* ---------- FORM ---------- */
+function todayISO(){ const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function nextWO(){
+  let mx = 0; state.records.forEach(r=>{ const m=String(r.wo||"").match(/(\d+)\s*$/); if(m) mx=Math.max(mx,+m[1]); });
+  return "WO-"+String(mx+1).padStart(3,"0");
+}
+function resetForm(){
+  $("f_date").value = todayISO(); $("f_wo").value = nextWO();
+  ["f_item","f_qs","f_qe","f_ps","f_pe","f_ok","f_ng","f_speed","f_remark"].forEach(id=>$(id).value="");
+  $("f_stop").value = "0"; $("f_reason").value = ""; $("f_plate").checked = false;
+  formPreview();
+}
+function formRecord(){
+  const stop = +$("f_stop").value || 0, reason = $("f_reason").value, parts = [];
+  if($("f_plate").checked) parts.push("เปลี่ยนเพลท");
+  if(stop>0 || reason) parts.push(`หยุดเครื่อง ${stop} นาที`+(reason?` (${reason})`:""));
+  if($("f_remark").value.trim()) parts.push($("f_remark").value.trim());
+  return {id:uid(), date:$("f_date").value, wo:$("f_wo").value, item:$("f_item").value,
+    qcStart:$("f_qs").value, qcEnd:$("f_qe").value, printStart:$("f_ps").value, printEnd:$("f_pe").value,
+    ok:$("f_ok").value, ng:$("f_ng").value, speed:$("f_speed").value, stopMin:String(stop), remark:parts.join(" / "), srcNote:"", source:"form"};
+}
+function issuesList(iss){
+  if(!iss.length) return "";
+  return '<ul class="issues">'+iss.map(i=>`<li class="${i.lv==="error"?"e":"w"}">${esc(i.m)}</li>`).join("")+"</ul>";
+}
+function mstats(c, S, p, kLabel){
+  const row=(cls,tag,nm,sm,v)=>`<div class="mstat ${cls}"><div class="ic">${tag}</div><div class="nm">${nm}<small>${sm}</small></div><div class="v">${pct(v)}</div><div class="bar"><i style="width:${(Math.max(0,Math.min(1,v))*100).toFixed(1)}%"></i></div></div>`;
+  return '<div class="mstats">'+row("a","A","Availability",`เดินเครื่อง ${c.run} จาก ${c.planned} นาที`,c.A)+row("p","P","Performance",`${p.speed} จาก ${S.stdSpeed} ม./นาที`,c.P)+row("q","Q","Quality",`NG ${n0(p.ng)} จาก ${n0(p.ok+p.ng)} ชิ้น`,c.Q)+row("k","K",kLabel||"OEE งานนี้",`เป้าหมาย ${S.targetOEE}%`,c.oee)+'</div>';
+}
+function formPreview(){
+  if(!analysis) return;
+  const rec = formRecord();
+  const filled = [rec.item,rec.qcStart,rec.ok,rec.speed].some(v=>String(v).trim());
+  if(!filled){ $("f_preview").innerHTML = '<p class="sub">เริ่มกรอกข้อมูล แล้วผล OEE จะขึ้นที่นี่ทันที</p>'; return; }
+  const rows = analyzeList(state.records.concat([rec]), state.settings);
+  const x = rows[rows.length-1], c = x.p.c, S = state.settings;
+  $("f_preview").innerHTML = `<div style="margin:8px 0 12px">${statusBadge(x.status)}</div>`+
+    (c ? mstats(c, S, x.p) :
+      '<p class="sub">กรอกให้ครบเพื่อคำนวณ OEE</p>')+issuesList(x.iss);
+}
+function saveForm(draft){
+  const rec = formRecord();
+  const rows = analyzeList(state.records.concat([rec]), state.settings);
+  const x = rows[rows.length-1];
+  if(x.status==="error" && !draft){ toast("ยังบันทึกไม่ได้ แก้รายการสีแดงก่อน หรือกด \"บันทึกไว้ก่อน\" ถ้างานยังไม่จบ"); formPreview(); return; }
+  if(!clean(rec.wo)){ toast("ต้องกรอกเลขที่ใบผลิตอย่างน้อย"); return; }
+  if(state.records.some(r=>clean(r.wo).toUpperCase()===clean(rec.wo).toUpperCase())){ toast("เลขที่ใบผลิตนี้มีอยู่แล้ว แก้รายการเดิมที่เมนูข้อมูลทั้งหมดแทน"); return; }
+  state.records.push(rec); refresh(); resetForm();
+  toast(x.status==="error" ? `พักงาน ${rec.wo} ไว้แล้ว (สถานะต้องแก้ไข)` : `บันทึก ${rec.wo} แล้ว · OEE ${pct(x.p.c.oee)}`);
+}
+document.querySelectorAll("[data-now]").forEach(b=>b.addEventListener("click",e=>{
+  e.preventDefault(); const d=new Date(); $(b.dataset.now).value = String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); formPreview();
+}));
+["f_date","f_wo","f_item","f_qs","f_qe","f_ps","f_pe","f_ok","f_ng","f_speed","f_stop","f_reason","f_plate","f_remark"].forEach(id=>$(id).addEventListener("input",formPreview));
+$("f_save").addEventListener("click",()=>saveForm(false));
+$("f_draft").addEventListener("click",()=>saveForm(true));
+$("f_clear").addEventListener("click",resetForm);
+function refreshItemList(){ const s=[...new Set(state.records.map(r=>clean(r.item)).filter(Boolean))].sort(); $("itemlist").innerHTML = s.map(v=>`<option value="${esc(v)}">`).join(""); }
+function renderRecent(){
+  const last = analysis.slice(-5).reverse();
+  $("recent").innerHTML = last.length ? `<div class="tablewrap"><table><thead><tr><th>ใบผลิต</th><th>รายการ</th><th class="num">OEE</th><th>สถานะ</th></tr></thead><tbody>`+
+    last.map(x=>`<tr><td class="nw"><b>${esc(x.r.wo)}</b></td><td class="nw">${esc(x.r.item)}</td><td class="num">${x.p.c?pct(x.p.c.oee):"–"}</td><td title="${{error:"ต้องแก้ไข",warn:"ควรตรวจสอบ",ok:"ผ่าน"}[x.status]}">${x.status==="error"?'<span class="badge b-err">✕</span>':x.status==="warn"?'<span class="badge b-warn">!</span>':'<span class="badge b-ok">✓</span>'}</td></tr>`).join("")+"</tbody></table></div>"
+    : '<div class="empty">ยังไม่มีข้อมูล</div>';
+}
+
+/* ---------- CSV ---------- */
+function parseDelimited(text){
+  text = text.replace(/^﻿/,"").split(/\r?\n/).filter(l=>!/^\s*```/.test(l)).join("\n").trim();
+  if(!text) return [];
+  const first = text.split("\n")[0];
+  const delim = first.includes("\t") ? "\t" : (first.split(";").length>first.split(",").length ? ";" : ",");
+  const rows=[]; let row=[], cell="", q=false;
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(q){ if(ch==='"'){ if(text[i+1]==='"'){cell+='"';i++;} else q=false; } else cell+=ch; }
+    else if(ch==='"' && cell==="") q=true;
+    else if(ch===delim){ row.push(cell); cell=""; }
+    else if(ch==="\n"){ row.push(cell); rows.push(row); row=[]; cell=""; }
+    else if(ch!=="\r") cell+=ch;
+  }
+  row.push(cell); rows.push(row);
+  return rows.filter(r=>r.some(c=>c.trim()!==""));
+}
+function matchHeader(cell){
+  const c = norm(cell); if(!c) return null;
+  let best=null, bl=0;
+  for(const f of FIELDS) for(const a of f.al){ const na=norm(a);
+    if(c===na) return f.k;
+    if(c.startsWith(na) && na.length>bl){ best=f.k; bl=na.length; } }
+  return best;
+}
+function rowsToRecords(rows){
+  if(!rows.length) return {recs:[], msg:"ไม่พบข้อมูล"};
+  let map = rows[0].map(matchHeader), start = 1, msg = "";
+  const hits = map.filter(Boolean).length;
+  if(hits < 3){ map = FIELDS.map(f=>f.k); start = 0; msg = "ไม่พบหัวตาราง ระบบอ่านคอลัมน์ตามลำดับของแม่แบบ"; }
+  const recs = rows.slice(start).map(r=>{ const o={id:uid(), source:"import"}; FIELDS.forEach(f=>o[f.k]=""); map.forEach((k,i)=>{ if(k && r[i]!=null) o[k]=r[i].trim(); }); return o; });
+  return {recs, msg};
+}
+function csvCell(v){ v = String(v==null?"":v); return /[",\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v; }
+let dlNS = null;
+try{ if(window.claude && typeof window.claude.use==="function") window.claude.use("downloads").then(ns=>{ dlNS = ns; }).catch(()=>{}); }catch(e){}
+async function download(name, text, kind){
+  const isCsv = kind!=="report";
+  const data = (isCsv?"\uFEFF":"")+text;
+  if(dlNS){
+    try{ await dlNS.save({filename:name, data}); toast(isCsv?"ดาวน์โหลดแล้ว เปิดด้วย Excel ได้":"ดาวน์โหลดรายงานแล้ว เปิดไฟล์แล้วกดพิมพ์ หรือบันทึกเป็น PDF"); }
+    catch(e){ if(!(e && e.code==="declined")) toast("ดาวน์โหลดไม่สำเร็จ"+(isCsv?" ใช้ปุ่มคัดลอกไปวางใน Excel แทน":"")); }
+    return;
+  }
+  const blob = new Blob([data], {type:isCsv?"text/csv;charset=utf-8":"text/html;charset=utf-8"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  toast(isCsv?"ดาวน์โหลดแล้ว เปิดด้วย Excel ได้":"ดาวน์โหลดรายงานแล้ว เปิดไฟล์แล้วกดพิมพ์");
+}
+
+/* ---------- AI / IMPORT ---------- */
+$("ai_prompt").value = AI_PROMPT;
+$("ai_copy").addEventListener("click", async ()=>{
+  try{ await navigator.clipboard.writeText(AI_PROMPT); toast("คัดลอกคำสั่งแล้ว"); }
+  catch(e){ $("ai_prompt").select(); document.execCommand("copy"); toast("คัดลอกคำสั่งแล้ว"); }
+});
+function renderSampleChips(){
+  document.querySelectorAll("[data-sample]").forEach(b=>{
+    const on = !!(staged && staged.some(r=>r._src==="sheet"+b.dataset.sample));
+    b.classList.toggle("on", on); b.setAttribute("aria-pressed", on?"true":"false");
+    b.title = on ? "กดเพื่อเอาแผ่นนี้ออกจากตารางตรวจทาน" : "กดเพื่อเพิ่มแผ่นนี้ลงตารางตรวจทาน";
+  });
+}
+document.querySelectorAll("[data-sample]").forEach(b=>b.addEventListener("click",()=>{
+  const key = "sheet"+b.dataset.sample;
+  if(staged && staged.some(r=>r._src===key)){
+    staged = staged.filter(r=>r._src!==key);
+    if(!staged.length){ staged=null; $("imp_preview").innerHTML='<div class="empty">ยังไม่มีข้อมูล วางข้อมูลแล้วกด "ตรวจข้อมูล" หรือกดปุ่มแผ่นตัวอย่าง</div>'; $("imp_actions").style.display="none"; renderSampleChips(); }
+    else renderStaged();
+    toast(`เอาแผ่นที่ ${b.dataset.sample} ออกแล้ว`);
+  } else {
+    const recs = rowsToRecords(parseDelimited(SAMPLES[b.dataset.sample])).recs; recs.forEach(r=>r._src=key);
+    staged = (staged||[]).concat(recs); renderStaged();
+    toast(`เพิ่มแผ่นที่ ${b.dataset.sample} (${recs.length} แถว) ลงตารางตรวจทาน`);
+  }
+}));
+async function importFiles(fileList){
+  const files = [...fileList].filter(f=>/\.(csv|txt|tsv)$/i.test(f.name) || /text|csv/.test(f.type));
+  if(!files.length){ toast("เลือกได้เฉพาะไฟล์ .csv หรือ .txt"); return; }
+  const texts = await Promise.all(files.map(f=>new Promise(ok=>{ const fr=new FileReader(); fr.onload=()=>ok(String(fr.result)); fr.onerror=()=>ok(""); fr.readAsText(f,"utf-8"); })));
+  if(files.length===1){ $("imp_text").value = texts[0]; checkImport(); return; }
+  let recs = [];
+  texts.forEach(tx=>{ recs = recs.concat(rowsToRecords(parseDelimited(tx)).recs); });
+  if(!recs.length){ toast("ไม่พบข้อมูลที่อ่านได้ในไฟล์ที่เลือก"); return; }
+  $("imp_text").value = ""; staged = recs; renderStaged();
+  toast(`รวม ${files.length} ไฟล์ ได้ ${recs.length} แถว ตรวจทานก่อนนำเข้า`);
+}
+$("imp_file").addEventListener("change", async e=>{ await importFiles(e.target.files); e.target.value=""; });
+(()=>{ const z=$("drop_zone"); if(!z) return;
+  ["dragenter","dragover"].forEach(ev=>z.addEventListener(ev,e=>{ e.preventDefault(); z.classList.add("over"); }));
+  ["dragleave","drop"].forEach(ev=>z.addEventListener(ev,e=>{ e.preventDefault(); z.classList.remove("over"); }));
+  z.addEventListener("drop",e=>{ if(e.dataTransfer && e.dataTransfer.files.length) importFiles(e.dataTransfer.files); });
+  z.addEventListener("click",()=>$("imp_file").click());
+  z.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); $("imp_file").click(); } });
+})();
+window.addEventListener("dragover",e=>e.preventDefault()); window.addEventListener("drop",e=>e.preventDefault());
+$("imp_check").addEventListener("click", checkImport);
+function checkImport(){
+  const {recs, msg} = rowsToRecords(parseDelimited($("imp_text").value));
+  if(!recs.length){ toast("ไม่พบข้อมูลที่อ่านได้"); staged=null; renderSampleChips(); $("imp_preview").innerHTML='<div class="empty">ไม่พบข้อมูล</div>'; $("imp_actions").style.display="none"; return; }
+  staged = recs; if(msg) toast(msg); renderStaged();
+}
+const EDIT_COLS = ["date","wo","item","qcStart","qcEnd","printStart","printEnd","ok","ng","speed","stopMin","remark","srcNote"];
+function renderStaged(){
+  renderSampleChips();
+  const mode = document.querySelector('input[name="imp_mode"]:checked').value;
+  const base = mode==="append" ? state.records : [];
+  const rows = analyzeList(base.concat(staged), state.settings).slice(base.length);
+  const e = rows.filter(x=>x.status==="error").length, w = rows.filter(x=>x.status==="warn").length;
+  let h = `<div class="actions" style="margin:0 0 8px"><span class="badge b-info">${rows.length} แถว</span><span class="badge b-ok">✓ ผ่าน ${rows.length-e-w}</span><span class="badge b-warn">! ควรตรวจสอบ ${w}</span><span class="badge b-err">✕ ต้องแก้ไข ${e}</span></div>`;
+  h += `<div class="tablewrap"><table><thead><tr><th>สถานะ / ปัญหาที่พบ</th>${EDIT_COLS.map(k=>`<th>${esc(FIELDS.find(f=>f.k===k).th)}</th>`).join("")}<th></th></tr></thead><tbody>`;
+  rows.forEach((x,i)=>{
+    const bad = new Set(x.iss.filter(s=>s.lv==="error").map(s=>s.f));
+    h += `<tr class="${x.status==="error"?"row-err":x.status==="warn"?"row-warn":""}"><td style="min-width:230px">${statusBadge(x.status)}${issuesList(x.iss)}</td>`+
+      EDIT_COLS.map(k=>`<td><input class="cell${bad.has(k)?" bad":""}" data-i="${i}" data-k="${k}" value="${esc(staged[i][k])}" style="width:${k==="remark"||k==="srcNote"?"180px":k==="date"||k==="wo"||k==="item"?"92px":"70px"}"></td>`).join("")+
+      `<td><button class="btn sm danger" data-del="${i}">ลบ</button></td></tr>`;
+  });
+  h += "</tbody></table></div>";
+  $("imp_preview").innerHTML = h; $("imp_actions").style.display = "flex";
+  $("imp_preview").querySelectorAll("input.cell").forEach(inp=>inp.addEventListener("change",()=>{ staged[+inp.dataset.i][inp.dataset.k]=inp.value; renderStaged(); }));
+  $("imp_preview").querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>{ staged.splice(+b.dataset.del,1); if(!staged.length){ staged=null; $("imp_preview").innerHTML='<div class="empty">ไม่มีแถวเหลือ</div>'; $("imp_actions").style.display="none"; renderSampleChips(); } else renderStaged(); }));
+}
+document.querySelectorAll('input[name="imp_mode"]').forEach(r=>r.addEventListener("change",()=>staged&&renderStaged()));
+$("imp_go").addEventListener("click",()=>{
+  if(!staged) return;
+  const mode = document.querySelector('input[name="imp_mode"]:checked').value;
+  if(mode==="replace") state.records = [];
+  const n = staged.length; staged.forEach(r=>{ delete r._src; }); state.records = state.records.concat(staged); staged = null; renderSampleChips();
+  $("imp_actions").style.display="none"; $("imp_text").value = "";
+  document.querySelector('input[name="imp_mode"][value="append"]').checked = true;
+  refresh();
+  const total = analysis.length, errN = analysis.filter(x=>x.status==="error").length;
+  $("imp_preview").innerHTML = `<div class="note" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span>✓ นำเข้า <b>${n}</b> รายการแล้ว ตอนนี้มีข้อมูลทั้งหมด <b>${total}</b> ใบผลิต${errN?` (ต้องแก้ไข ${errN} ใบ)`:""} วางข้อมูลชุดถัดไปในขั้นที่ 2 ได้เลย</span><button class="btn sm" data-tab-go2="dash">ไปที่ Dashboard</button><button class="btn sm" data-tab-go2="data">ดูข้อมูลทั้งหมด</button></div>`;
+  $("imp_preview").querySelectorAll("[data-tab-go2]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tabGo2)));
+  toast(`นำเข้า ${n} รายการแล้ว`);
+  $("imp_text").focus({preventScroll:true});
+});
+/* ---------- SEARCH ---------- */
+function renderSearch(){
+  if(!analysis) return;
+  const S = state.settings, dv = $("q_date").value, qt = $("q_text").value.trim().toLowerCase(), st = $("q_status").value;
+  // date chips: every date that has data
+  const byDate = {};
+  analysis.forEach(x=>{ if(x.p.date) (byDate[x.p.date.iso]=byDate[x.p.date.iso]||[]).push(x); });
+  const dates = Object.keys(byDate).sort();
+  const WD = ["อา.","จ.","อ.","พ.","พฤ.","ศ.","ส."];
+  $("q_days").innerHTML = dates.length ? '<span class="lbl">วันที่ที่มีข้อมูล</span>' + `<button class="day-chip${!dv?" on":""}" data-qd="">ทุกวัน<small>${analysis.length} ใบ</small></button>` +
+    dates.map(d=>{ const wd = WD[new Date(d+"T00:00:00").getDay()]; const g = byDate[d], e = g.filter(x=>x.status==="error").length;
+      return `<button class="day-chip${dv===d?" on":""}" data-qd="${d}">${wd} ${g[0].p.date.be.slice(0,5)}<small class="${e?"low":""}">${g.length} ใบ${e?` (แก้ ${e})`:""}</small></button>`; }).join("") : "";
+  $("q_days").querySelectorAll("[data-qd]").forEach(b=>b.addEventListener("click",()=>{ $("q_date").value = b.dataset.qd; renderSearch(); }));
+  // filter
+  const res = analysis.map((x,i)=>Object.assign({i},x)).filter(x=>{
+    if(dv && !(x.p.date && x.p.date.iso===dv)) return false;
+    if(st!=="all" && x.status!==st) return false;
+    if(qt){ const hay = [x.r.wo,x.r.item,x.r.remark,x.r.srcNote,x.p.date?x.p.date.be:x.r.date].join(" ").toLowerCase(); if(!hay.includes(qt)) return false; }
+    return true;
+  }).sort((a,b)=>((a.p.date?.iso||"9")+(a.r.qcStart||"")+(a.r.wo||"")).localeCompare((b.p.date?.iso||"9")+(b.r.qcStart||"")+(b.r.wo||"")));
+  const filtered = !!(dv || qt || st!=="all");
+  $("q_count").textContent = filtered ? `พบ ${res.length} ใบผลิต` : `ทั้งหมด ${res.length} ใบผลิต`;
+  // summary
+  const valid = res.filter(x=>x.status!=="error" && x.p.c);
+  if(!analysis.length){ $("q_summary").innerHTML = ""; $("q_results").innerHTML = '<div class="empty">ยังไม่มีข้อมูล เพิ่มที่เมนูบันทึกงานพิมพ์หรือนำเข้า</div>'; return; }
+  if(dv && !res.length && !byDate[dv]){
+    const near = dates.slice().sort((a,b)=>Math.abs(Date.parse(a)-Date.parse(dv))-Math.abs(Date.parse(b)-Date.parse(dv))).slice(0,3);
+    $("q_summary").innerHTML = "";
+    $("q_results").innerHTML = `<div class="empty">ไม่มีข้อมูลการผลิตในวันที่ ${esc(parseDate(dv)?.be||dv)}${near.length?`<div class="actions" style="justify-content:center">วันที่ใกล้เคียงที่มีข้อมูล: ${near.map(d=>`<button class="btn sm" data-qd2="${d}">${byDate[d][0].p.date.be}</button>`).join("")}</div>`:""}</div>`;
+    $("q_results").querySelectorAll("[data-qd2]").forEach(b=>b.addEventListener("click",()=>{ $("q_date").value=b.dataset.qd2; renderSearch(); }));
+    return;
+  }
+  if(valid.length){
+    const a = aggregate(valid, S, S.basis==="shift" && !!dv && !qt && st==="all"), tgt = S.targetOEE/100;
+    const stops = valid.reduce((s,x)=>s+x.p.stop,0), errN = res.filter(x=>x.status==="error").length;
+    const items = [...new Set(res.map(x=>clean(x.r.item)).filter(Boolean))];
+    const head = dv ? `สรุปวันที่ ${esc(parseDate(dv).be)}` : filtered ? "สรุปผลการค้นหา" : "สรุปข้อมูลทั้งหมด";
+    $("q_summary").innerHTML = `<div class="panel"><div class="page-head" style="margin:0 0 12px;align-items:center"><div><h2>${head}</h2><p class="sub">${res.length} ใบผลิต สินค้า ${items.length} รายการ: ${esc(items.slice(0,8).join(", "))}${items.length>8?" ...":""}</p></div>${a.oee>=tgt?'<span class="badge b-ok">✓ ถึงเป้า</span>':`<span class="badge b-err">✕ ต่ำกว่าเป้า ${((tgt-a.oee)*100).toFixed(1)} จุด</span>`}</div>`+
+      mstats({A:a.A,P:a.P,Q:a.Q,oee:a.oee,run:n0(a.run),planned:n0(a.planned)}, S, {speed:n1(a.runSpeed/a.run), ok:a.ok, ng:a.ng}, "OEE รวม")+
+      `<p class="sub" style="margin-top:12px">หยุดเครื่องรวม ${stops} นาที เปลี่ยนเพลท ${a.plates} ครั้ง${errN?` <span style="color:var(--crit-ink)">มี ${errN} ใบที่ต้องแก้ไข ยังไม่นับรวมในสรุปนี้</span>`:""}</p></div>`;
+  } else {
+    $("q_summary").innerHTML = res.length ? '<div class="panel"><p class="sub">ใบผลิตที่พบยังคำนวณ OEE ไม่ได้ทั้งหมด (สถานะต้องแก้ไข) กด "แก้ไข" เพื่อกรอกให้ครบ</p></div>' : "";
+  }
+  if(!res.length){ $("q_results").innerHTML = '<div class="empty">ไม่พบข้อมูลที่ตรงกับคำค้นหา ลองเปลี่ยนคำหรือกด "ล้างการค้นหา"</div>'; return; }
+  const hl = s=>{ const e = esc(s); if(!qt) return e; const i = String(s).toLowerCase().indexOf(qt); if(i<0) return e; return esc(String(s).slice(0,i))+`<mark>${esc(String(s).slice(i,i+qt.length))}</mark>`+esc(String(s).slice(i+qt.length)); };
+  $("q_results").innerHTML = `<div class="tablewrap"><table><thead><tr><th>สถานะ</th>${dv?"":"<th>วันที่</th>"}<th>ใบผลิต</th><th>รายการ</th><th>QC</th><th>พิมพ์</th><th class="num">OK</th><th class="num">NG</th><th class="num">SPEED</th><th class="num">หยุด</th><th>หมายเหตุ / ปัญหาที่พบ</th><th class="num">OEE</th><th></th></tr></thead><tbody>`+
+    res.map(x=>{ const r=x.r; return `<tr class="${x.status==="error"?"row-err":x.status==="warn"?"row-warn":""}"><td>${statusBadge(x.status)}</td>${dv?"":`<td class="nw">${esc(x.p.date?x.p.date.be:r.date)}</td>`}<td class="nw">${x.p.c?`<button class="wo-link" data-qhow="${x.i}" title="ดูวิธีคำนวณ">${hl(r.wo)}</button>`:`<b>${hl(r.wo)}</b>`}</td><td class="nw">${hl(r.item)}</td><td class="nw">${esc(r.qcStart)}–${esc(r.qcEnd)}</td><td class="nw">${esc(r.printStart)}–${esc(r.printEnd)}</td><td class="num">${esc(r.ok)}</td><td class="num">${esc(r.ng)}</td><td class="num">${esc(r.speed)}</td><td class="num">${x.p.stop||""}</td><td style="min-width:180px">${hl(clean(r.remark))}${issuesList(x.iss)}</td><td class="num"><b>${x.p.c?pct(x.p.c.oee):"–"}</b></td><td><button class="btn sm" data-qedit="${x.i}">แก้ไข</button></td></tr>`; }).join("")+
+    "</tbody></table></div>";
+  $("q_results").querySelectorAll("[data-qhow]").forEach(b=>b.addEventListener("click",()=>showHow(+b.dataset.qhow)));
+  $("q_results").querySelectorAll("[data-qedit]").forEach(b=>b.addEventListener("click",()=>openEdit(+b.dataset.qedit)));
+}
+["input","change"].forEach(ev=>{ $("q_date").addEventListener(ev,renderSearch); $("q_text").addEventListener(ev,renderSearch); $("q_status").addEventListener(ev,renderSearch); });
+$("q_clear").addEventListener("click",()=>{ $("q_date").value=""; $("q_text").value=""; $("q_status").value="all"; renderSearch(); $("q_text").focus(); });
+
+/* ---------- DATA TAB ---------- */
+function renderData(){
+  const flt = $("d_filter").value;
+  const rows = analysis.map((x,i)=>Object.assign({i},x)).filter(x=>flt==="all"||x.status===flt)
+    .sort((a,b)=>((a.p.date?.iso||"9")+(a.r.wo||"")).localeCompare((b.p.date?.iso||"9")+(b.r.wo||"")));
+  if(!analysis.length){ $("d_table").innerHTML = '<div class="empty">ยังไม่มีข้อมูล เริ่มกรอกที่เมนูบันทึกงาน นำเข้าจากรูปหรือไฟล์ หรือกด "โหลดข้อมูลตัวอย่าง"</div>'; return; }
+  let h = `<div class="tablewrap"><table><thead><tr><th>สถานะ</th><th>วันที่</th><th>ใบผลิต</th><th>รายการ</th><th>QC</th><th>พิมพ์</th><th class="num">OK</th><th class="num">NG</th><th class="num">SPEED</th><th class="num">หยุด (นาที)</th><th>หมายเหตุ / ปัญหาที่พบ</th><th class="num">OEE</th><th></th></tr></thead><tbody>`;
+  rows.forEach(x=>{
+    const r=x.r;
+    h += `<tr class="${x.status==="error"?"row-err":x.status==="warn"?"row-warn":""}"><td>${statusBadge(x.status)}</td><td>${esc(x.p.date?x.p.date.be:r.date)}</td><td><b>${esc(r.wo)}</b></td><td>${esc(r.item)}</td>
+      <td>${esc(r.qcStart)}–${esc(r.qcEnd)}</td><td>${esc(r.printStart)}–${esc(r.printEnd)}</td><td class="num">${esc(r.ok)}</td><td class="num">${esc(r.ng)}</td><td class="num">${esc(r.speed)}</td><td class="num">${x.p.stop||""}</td>
+      <td style="min-width:220px">${esc(clean(r.remark))}${issuesList(x.iss)}</td><td class="num">${x.p.c?pct(x.p.c.oee):"–"}</td>
+      <td><div class="actions" style="margin:0;flex-wrap:nowrap"><button class="btn sm" data-edit="${x.i}">แก้ไข</button><button class="btn sm danger" data-rm="${x.i}">ลบ</button></div></td></tr>`;
+  });
+  h += "</tbody></table></div>";
+  $("d_table").innerHTML = h;
+  $("d_table").querySelectorAll("[data-edit]").forEach(b=>b.addEventListener("click",()=>openEdit(+b.dataset.edit)));
+  $("d_table").querySelectorAll("[data-rm]").forEach(b=>b.addEventListener("click",()=>{
+    if(b.dataset.armed){ const r = state.records.splice(+b.dataset.rm,1)[0]; refresh(); toast(`ลบ ${r.wo||"รายการ"} แล้ว`); }
+    else { b.dataset.armed="1"; b.textContent="ยืนยันลบ?"; setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent="ลบ"; } },3000); }
+  }));
+}
+$("d_filter").addEventListener("change", renderData);
+function openEdit(i){
+  const r = Object.assign({}, state.records[i]);
+  $("dlg_t").textContent = "แก้ไขใบผลิต "+(r.wo||"");
+  const draw = ()=>{
+    const rows = analyzeList(state.records.map((x,j)=>j===i?r:x), state.settings), x = rows[i];
+    $("dlg_b").innerHTML = `<div>${statusBadge(x.status)}${issuesList(x.iss)}</div><div class="grid g3" style="margin-top:12px">`+
+      EDIT_COLS.map(k=>`<label class="f">${esc(FIELDS.find(f=>f.k===k).th)}<input data-k="${k}" value="${esc(r[k])}"></label>`).join("")+"</div>"+
+      (x.p.c?`<div class="note" style="margin-top:12px">OEE ใบผลิตนี้ = ${pct(x.p.c.A)} × ${pct(x.p.c.P)} × ${pct(x.p.c.Q)} = <b>${pct(x.p.c.oee)}</b></div>`:"");
+    $("dlg_b").querySelectorAll("input").forEach(inp=>inp.addEventListener("change",()=>{ r[inp.dataset.k]=inp.value; draw(); }));
+  };
+  draw();
+  $("dlg_f").innerHTML = '<button class="btn" id="dlg_cancel">ยกเลิก</button><button class="btn pri" id="dlg_ok">บันทึกการแก้ไข</button>';
+  $("dlg_cancel").onclick = ()=>$("dlg").close();
+  $("dlg_ok").onclick = ()=>{ $("dlg_b").querySelectorAll("input").forEach(inp=>r[inp.dataset.k]=inp.value); state.records[i]=r; $("dlg").close(); refresh(); toast("บันทึกการแก้ไขแล้ว"); };
+  $("dlg").showModal();
+}
+$("dlg_x").addEventListener("click",()=>$("dlg").close());
+function exportRows(){
+  const head = FIELDS.map(f=>f.th).concat(["สถานะ","ปัญหาที่พบ","เวลาตามแผน (นาที)","เวลาเดินเครื่อง (นาที)","Availability","Performance","Quality","OEE"]);
+  return [head].concat(analysis.map(x=>{ const c=x.p.c;
+    return FIELDS.map(f=>x.r[f.k]).concat([{error:"ต้องแก้ไข",warn:"ควรตรวจสอบ",ok:"ผ่าน"}[x.status], x.iss.map(i=>i.m).join(" | "),
+      c?c.planned:"", c?c.run:"", c?c.A.toFixed(4):"", c?c.P.toFixed(4):"", c?c.Q.toFixed(4):"", c?c.oee.toFixed(4):""]); }));
+}
+$("d_export").addEventListener("click",()=>{
+  if(!analysis.length){ toast("ยังไม่มีข้อมูล"); return; }
+  download("ผลลัพธ์_OEE_M-PT-088.csv", exportRows().map(r=>r.map(csvCell).join(",")).join("\r\n"));
+});
+$("d_copy").addEventListener("click", async ()=>{
+  if(!analysis.length){ toast("ยังไม่มีข้อมูล"); return; }
+  const tsv = exportRows().map(r=>r.map(v=>String(v==null?"":v).replace(/[\t\r\n]+/g," ")).join("\t")).join("\n");
+  try{ await navigator.clipboard.writeText(tsv); toast("คัดลอกแล้ว เปิด Excel แล้วกด Ctrl+V"); }
+  catch(e){ toast("คัดลอกไม่สำเร็จ ลองใช้ปุ่มดาวน์โหลดแทน"); }
+});
+$("d_template").addEventListener("click",()=>download("แม่แบบ_บันทึกการผลิต.csv", FIELDS.map(f=>f.th).join(",")+"\r\n"+SAMPLES["1"].split("\n")[1]+"\r\n"));
+$("d_sample").addEventListener("click",()=>{
+  const recs = rowsToRecords(parseDelimited(SAMPLES["1"])).recs.concat(rowsToRecords(parseDelimited(SAMPLES["2"])).recs);
+  recs.forEach(r=>r.source="sample"); state.records = recs; refresh(); toast("โหลดข้อมูลตัวอย่างแผ่นที่ 1–2 แล้ว (แทนที่ข้อมูลเดิม)");
+});
+$("d_clear").addEventListener("click",function(){
+  if(this.dataset.armed){ state.records=[]; refresh(); resetForm(); toast("ล้างข้อมูลแล้ว"); delete this.dataset.armed; this.textContent="ล้างข้อมูลทั้งหมด"; }
+  else{ this.dataset.armed="1"; this.textContent="กดอีกครั้งเพื่อยืนยัน"; setTimeout(()=>{ delete this.dataset.armed; this.textContent="ล้างข้อมูลทั้งหมด"; },3000); }
+});
+
+/* ---------- DASHBOARD ---------- */
+function validRows(){ return analysis.filter(x=>x.status!=="error" && x.p.c); }
+function pickDay(v){
+  const sel = $("fl_date");
+  if(![...sel.options].some(o=>o.value===v)) v = "all";
+  sel.value = v; $("tip").style.display = "none"; renderDash();
+  const on = $("fl_days").querySelector(".day-chip.on"); if(on) on.scrollIntoView({block:"nearest",inline:"nearest"});
+}
+document.querySelectorAll("[data-day-quick]").forEach(b=>b.addEventListener("click",e=>{
+  e.preventDefault(); const d=new Date(); d.setDate(d.getDate()+Number(b.dataset.dayQuick));
+  $("f_date").value = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); formPreview();
+}));
+function fillFilters(){
+  const v = validRows();
+  const dates = [...new Set(v.map(x=>x.p.date.iso))].sort();
+  const fams = [...new Set(v.map(x=>family(x.p.item)))].sort();
+  const dsel=$("fl_date"), fsel=$("fl_fam"), dv=dsel.value, fv=fsel.value;
+  dsel.innerHTML = '<option value="all">ทุกวัน</option>'+dates.map(d=>`<option value="${d}">${v.find(x=>x.p.date.iso===d).p.date.be}</option>`).join("");
+  fsel.innerHTML = '<option value="all">ทุกกลุ่ม</option>'+fams.map(f=>`<option value="${esc(f)}">${esc(f)}</option>`).join("");
+  if([...dsel.options].some(o=>o.value===dv)) dsel.value=dv;
+  if([...fsel.options].some(o=>o.value===fv)) fsel.value=fv;
+}
+$("fl_date").addEventListener("change",renderDash); $("fl_fam").addEventListener("change",renderDash);
+document.querySelectorAll('input[name="tm"]').forEach(r=>r.addEventListener("change",renderDash));
+function renderDash(){
+  if(!analysis) return;
+  fillFilters();
+  const S = state.settings, dsel=$("fl_date").value, fsel=$("fl_fam").value;
+  const all = validRows();
+  const rows = all.filter(x=>(dsel==="all"||x.p.date.iso===dsel)&&(fsel==="all"||family(x.p.item)===fsel));
+  const errN = analysis.filter(x=>x.status==="error").length;
+  const useShift = S.basis==="shift" && fsel==="all";
+  if(!rows.length){
+    $("fl_note").textContent = "ประสิทธิผลโดยรวมของเครื่อง M-PT-088";
+    $("kpis").innerHTML = '<div class="panel empty" style="grid-column:1/-1;margin:0">ยังไม่มีข้อมูลที่คำนวณได้ เพิ่มข้อมูลที่เมนูบันทึกงานพิมพ์หรือนำเข้า หรือกดโหลดข้อมูลตัวอย่างที่เมนูข้อมูลการผลิตทั้งหมด</div>'; $("side").innerHTML="";
+    ["c_days","c_loss","c_fam","c_table","insights","c_days_sub","fl_days"].forEach(id=>$(id).innerHTML=""); return;
+  }
+  const a = aggregate(rows,S,useShift);
+  const tgt = S.targetOEE/100;
+  const st = a.oee>=tgt ? '<span class="badge b-ok">✓ ถึงเป้าหมาย</span>' : a.oee>=tgt*0.8 ? `<span class="badge b-warn">! ต่ำกว่าเป้า ${((tgt-a.oee)*100).toFixed(1)} จุด</span>` : `<span class="badge b-err">✕ ต่ำกว่าเป้า ${((tgt-a.oee)*100).toFixed(1)} จุด</span>`;
+  // per day
+  const dayMap = {}; all.filter(x=>fsel==="all"||family(x.p.item)===fsel).forEach(x=>(dayMap[x.p.date.iso]=dayMap[x.p.date.iso]||[]).push(x));
+  const days = Object.keys(dayMap).sort().map(d=>({d, be:dayMap[d][0].p.date.be, a:aggregate(dayMap[d],S,useShift)}));
+  $("c_days_sub").textContent = `ฐานเวลา${useShift?"ต่อกะ":"ต่อใบผลิต"} เป้าหมาย ${S.targetOEE}%`;
+  $("c_days").innerHTML = dayChart(days, tgt, dsel);
+  const WD = ["อา.","จ.","อ.","พ.","พฤ.","ศ.","ส."];
+  $("fl_days").innerHTML = '<span class="lbl">ช่วงวันที่</span>'+
+    `<button class="day-chip${dsel==="all"?" on":""}" data-pick="all">ทุกวัน<small>${days.length} วัน</small></button>`+
+    days.map(d=>{ const wd = WD[new Date(d.d+"T00:00:00").getDay()]; return `<button class="day-chip${dsel===d.d?" on":""}" data-pick="${d.d}" title="${d.be}">${wd} ${d.be.slice(0,5)}<small class="${d.a.oee<tgt?"low":""}">OEE ${pct(d.a.oee)}</small></button>`; }).join("");
+  $("fl_days").querySelectorAll("[data-pick]").forEach(b=>b.addEventListener("click",()=>pickDay(b.dataset.pick)));
+  $("c_days").querySelectorAll("rect[data-day]").forEach(r=>r.addEventListener("click",()=>pickDay(dsel===r.dataset.day?"all":r.dataset.day)));
+  const scope = (dsel==="all"?`${a.days} วัน`:rows[0].p.date.be)+` ${a.n} ใบผลิต`+(fsel==="all"?"":` กลุ่ม ${esc(fsel)}`);
+  $("fl_note").innerHTML = `${scope} OEE รวม <b>${pct(a.oee)}</b> `+(a.oee>=tgt?`ถึงเป้าหมาย ${S.targetOEE}%`:`ต่ำกว่าเป้าหมาย ${S.targetOEE}% อยู่ ${((tgt-a.oee)*100).toFixed(1)} จุด`)+((S.basis==="shift"&&fsel!=="all")?" (กรองกลุ่มสินค้าใช้ฐานเวลาต่อใบผลิต)":"");
+  const IC = {
+    k:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 13 16 9"/><path d="M3.5 17a9 9 0 1 1 17 0"/><circle cx="12" cy="13" r="1.2"/></svg>',
+    a:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    p:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>',
+    q:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>'};
+  const ARW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  const kc = (cls,val,lab,v,foot,go,tip)=>`<div class="kpi ${cls}"><div class="kpi-body"><div><div class="kpi-val">${val}</div><div class="kpi-lab">${lab}</div></div><div class="kpi-ic">${IC[cls]}</div></div><div class="kpi-bar" data-tip="${tip}"><i style="width:${(Math.max(0,Math.min(1,v))*100).toFixed(1)}%"></i></div><button class="kpi-foot" data-go="${go}">${foot}${ARW}</button></div>`;
+  $("kpis").innerHTML =
+    kc("k",pct(a.oee),`OEE รวม (เป้า ${S.targetOEE}%)`,a.oee,"ดูผลรายใบผลิต","blk_table",`OEE = A × P × Q = ${pct(a.oee)}`)+
+    kc("a",pct(a.A),"Availability",a.A,"ดูเวลาที่สูญเสีย","blk_loss",`เดินเครื่อง ${n0(a.run)} จาก ${n0(a.planned)} นาที`)+
+    kc("p",pct(a.P),"Performance",a.P,"ดูความเร็วรายใบผลิต","blk_table",`ความเร็วเฉลี่ย ${n1(a.runSpeed/a.run)} จาก ${S.stdSpeed} ม./นาที`)+
+    kc("q",pct(a.Q),"Quality",a.Q,"ดูของเสียรายกลุ่ม","blk_fam",`งานดี ${n0(a.ok)} จาก ${n0(a.ok+a.ng)} ชิ้น`);
+  const spark = (vals, col, tint)=>{ if(vals.length<2) return ""; const W=300,H=92,mx=Math.max(...vals),mn=Math.min(...vals),rg=(mx-mn)||1; const pts=vals.map((v,i)=>[i/(vals.length-1)*W, 18+(1-(v-mn)/rg)*(H-30)]); const line=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(""); return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${line}L${W} ${H}L0 ${H}Z" fill="${tint}"/><path d="${line}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>`; };
+  const delta = (cur, prev, goodUp)=>{ if(prev==null||!isFinite(prev)||prev===0) return ""; const ch=(cur-prev)/prev*100; if(Math.abs(ch)<0.05) return '<span class="delta flat">0%</span>'; const up=ch>0, good=up===goodUp; return `<span class="delta ${up?"up":"down"}-${good?"good":"bad"}" title="เทียบกับวันก่อนหน้า">${up?"▲":"▼"} ${Math.abs(ch).toFixed(1)}%</span>`; };
+  const okD = days.map(d=>d.a.ok), ngD = days.map(d=>d.a.ng/(d.a.ok+d.a.ng)*100), selI = days.findIndex(d=>d.d===dsel), last = selI>=0 ? selI : days.length-1;
+  $("side").innerHTML =
+    `<div class="spark"><div class="spark-top"><div><div class="spark-val">${n0(a.ok)}</div><div class="spark-lab">ชิ้นงานดี (OK)</div></div>${last>0?delta(okD[last],okD[last-1],true):""}</div>${spark(okD,"var(--q)","var(--q-t)")}</div>`+
+    `<div class="spark"><div class="spark-top"><div><div class="spark-val">${pct(a.ng/(a.ok+a.ng),2)}</div><div class="spark-lab">ของเสีย ${n0(a.ng)} ชิ้น</div></div>${last>0?delta(ngD[last],ngD[last-1],false):""}</div>${spark(ngD,"var(--crit)","var(--crit-bg)")}</div>`+
+    `<div class="spark"><div class="spark-top"><div><div class="spark-val" style="color:${errN?"var(--crit-ink)":"inherit"}">${errN} ใบ</div><div class="spark-lab">${errN?"ข้อมูลรอแก้ไข ยังไม่นับรวม":"ข้อมูลครบทุกใบผลิต"}</div></div><button class="btn sm" data-tab-go="data">ไปแก้ข้อมูล</button></div><div style="padding:0 20px 18px" class="muted">เปลี่ยนเพลท ${a.plates} ครั้ง จาก ${a.n} ใบผลิต</div></div>`;
+  $("side").querySelectorAll("[data-tab-go]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tabGo)));
+  // losses
+  const L = a.loss, items = [["qc",L.qc],["setup",L.setup],["stop",L.stop],["idle",L.idle],["speed",L.speed],["qual",L.qual]].filter(x=>x[1]>0.05).sort((p,q)=>q[1]-p[1]);
+  const mx = Math.max(...items.map(x=>x[1]), L.eff);
+  const LC = {qc:"c",setup:"c",stop:"c",idle:"c",speed:"m",qual:"y"};
+  $("c_loss").innerHTML = items.map(([k,v])=>`<div class="lossrow ${LC[k]}" data-tip="${esc(LOSS_LABEL[k])}<br>${n1(v)} นาที หรือ ${pct(v/a.planned)} ของเวลาตามแผน"><div class="nm"><i></i>${LOSS_LABEL[k]}</div><div class="track"><div class="bar" style="width:${(v/mx*100).toFixed(1)}%"></div></div><div class="v">${n0(v)} นาที <span class="muted">${pct(v/a.planned)}</span></div></div>`).join("")+
+    `<div class="lossrow k" data-tip="เวลาที่เดินเครื่องได้งานดีเต็มความเร็ว<br>${n1(L.eff)} นาที เท่ากับ OEE ${pct(a.oee)}"><div class="nm"><i></i>ได้งานดีเต็มประสิทธิภาพ</div><div class="track"><div class="bar" style="width:${(L.eff/mx*100).toFixed(1)}%"></div></div><div class="v">${n0(L.eff)} นาที <span class="muted">${pct(L.eff/a.planned)}</span></div></div>`+
+    `<p class="sub" style="margin-top:10px">รวมเวลาตามแผน ${n0(a.planned)} นาที (${(a.planned/60).toFixed(1)} ชั่วโมง)</p>`;
+  // family
+  const famMap = {}; all.filter(x=>dsel==="all"||x.p.date.iso===dsel).forEach(x=>(famMap[family(x.p.item)]=famMap[family(x.p.item)]||[]).push(x));
+  const fams = Object.keys(famMap).map(f=>({f, a:aggregate(famMap[f],S,false)})).sort((p,q)=>q.a.oee-p.a.oee);
+  $("c_fam").innerHTML = `<div style="overflow-x:auto"><table><thead><tr><th>กลุ่ม</th><th class="num">ใบผลิต</th><th class="num">A</th><th class="num">P</th><th class="num">Q</th><th class="num">NG%</th><th>OEE</th></tr></thead><tbody>`+
+    fams.map(x=>`<tr${fsel!=="all"&&x.f===fsel?' style="font-weight:700"':""}><td>${esc(x.f)}</td><td class="num">${x.a.n}</td><td class="num">${pct(x.a.A)}</td><td class="num">${pct(x.a.P)}</td><td class="num">${pct(x.a.Q)}</td><td class="num">${pct(x.a.ng/(x.a.ok+x.a.ng),2)}</td><td><div style="display:flex;gap:8px;align-items:center"><div class="minibar" style="flex:1"><div style="width:${(x.a.oee*100).toFixed(1)}%"></div></div><b style="min-width:52px;text-align:right">${pct(x.a.oee)}</b></div></td></tr>`).join("")+
+    `</tbody></table></div><div class="muted" style="margin-top:6px">ใช้ฐานเวลาต่อใบผลิตเสมอ เพื่อเทียบกลุ่มสินค้าได้อย่างยุติธรรม</div>`;
+  // insights
+  const ins = [];
+  const gap = tgt - a.oee;
+  ins.push(a.oee>=tgt ? `OEE รวม ${pct(a.oee)} ถึงเป้าหมาย ${S.targetOEE}%` : `OEE รวม ${pct(a.oee)} ต่ำกว่าเป้าหมาย ${S.targetOEE}% อยู่ ${(gap*100).toFixed(1)} จุด`);
+  const worstF = [["A",a.A,"Availability (เวลาสูญเสียก่อนและระหว่างพิมพ์)"],["P",a.P,"Performance (เครื่องเดินช้ากว่ามาตรฐาน)"],["Q",a.Q,"Quality (ของเสีย)"]].sort((p,q)=>p[1]-q[1])[0];
+  ins.push(`ปัจจัยที่ฉุด OEE มากที่สุดคือ <b>${worstF[2]}</b> (${pct(worstF[1])})`);
+  if(items.length){ const [k,v]=items[0]; ins.push(`สาเหตุสูญเสียอันดับ 1: <b>${LOSS_LABEL[k]}</b> ${n0(v)} นาที (${pct(v/a.planned)} ของเวลาตามแผน)`+
+    (k==="qc"?". ควรพิจารณาลดเวลาตรวจหรือทำ QC ขนานกับการเตรียมเครื่อง":k==="setup"?". ควรทำ SMED เตรียมเพลทล่วงหน้าก่อนจบงานเดิม":k==="speed"?". ตรวจสาเหตุที่ตั้งความเร็วต่ำ เช่น ชนิดฟิล์ม หรือมาตรฐานไม่เหมาะสม":k==="idle"?". วางแผนการผลิตให้เต็มกะ":"")); }
+  if(days.length>1){ const w = days.slice().sort((p,q)=>p.a.oee-q.a.oee)[0]; ins.push(`วันที่ OEE ต่ำที่สุด: ${w.be} (${pct(w.a.oee)})`); }
+  if(fams.length>1){ const wq = fams.slice().sort((p,q)=>(q.a.ng/(q.a.ok+q.a.ng))-(p.a.ng/(p.a.ok+p.a.ng)))[0]; ins.push(`กลุ่มสินค้าที่ของเสียสูงที่สุด: <b>${esc(wq.f)}</b> (NG ${pct(wq.a.ng/(wq.a.ok+wq.a.ng),2)})`); }
+  const stops = rows.filter(x=>x.p.stop>0); if(stops.length) ins.push(`หยุดเครื่องระหว่างพิมพ์ ${stops.length} ครั้ง รวม ${stops.reduce((s,x)=>s+x.p.stop,0)} นาที`+ (stops.some(x=>x.p.stopReason)?` (สาเหตุ: ${esc([...new Set(stops.map(x=>x.p.stopReason).filter(Boolean))].join(", "))})`:""));
+  if(errN) ins.push("!"+`มี ${errN} ใบผลิตที่ข้อมูลไม่สมบูรณ์ ยังไม่นำมาคำนวณ แก้ได้ที่เมนูข้อมูลทั้งหมด`);
+  $("insights").innerHTML = ins.map(s=>s[0]==="!"?`<li class="alert">${s.slice(1)}</li>`:`<li>${s}</li>`).join("");
+  // table
+  const tm = document.querySelector('input[name="tm"]:checked').value;
+  if(tm==="day"){
+    $("c_table").innerHTML = `<div class="tablewrap"><table><thead><tr><th>วันที่</th><th class="num">ใบผลิต</th><th class="num">เวลาตามแผน</th><th class="num">เดินเครื่อง</th><th class="num">OK</th><th class="num">NG</th><th class="num">A</th><th class="num">P</th><th class="num">Q</th><th class="num">OEE</th></tr></thead><tbody>`+
+      days.filter(d=>dsel==="all"||d.d===dsel).map(d=>`<tr><td>${d.be}</td><td class="num">${d.a.n}</td><td class="num">${n0(d.a.planned)}</td><td class="num">${n0(d.a.run)}</td><td class="num">${n0(d.a.ok)}</td><td class="num">${n0(d.a.ng)}</td><td class="num">${pct(d.a.A)}</td><td class="num">${pct(d.a.P)}</td><td class="num">${pct(d.a.Q)}</td><td class="num"><b>${pct(d.a.oee)}</b></td></tr>`).join("")+
+      `<tr style="font-weight:700"><td>รวม</td><td class="num">${a.n}</td><td class="num">${n0(a.planned)}</td><td class="num">${n0(a.run)}</td><td class="num">${n0(a.ok)}</td><td class="num">${n0(a.ng)}</td><td class="num">${pct(a.A)}</td><td class="num">${pct(a.P)}</td><td class="num">${pct(a.Q)}</td><td class="num">${pct(a.oee)}</td></tr></tbody></table></div>`;
+  } else {
+    const sorted = rows.slice().sort((p,q)=>(p.p.date.iso+p.p.wo).localeCompare(q.p.date.iso+q.p.wo));
+    $("c_table").innerHTML = `<div class="tablewrap"><table><thead><tr><th>ใบผลิต</th><th>วันที่</th><th>รายการ</th><th class="num">ตามแผน</th><th class="num">QC</th><th class="num">เตรียม</th><th class="num">หยุด</th><th class="num">เดินเครื่อง</th><th class="num">A</th><th class="num">P</th><th class="num">Q</th><th class="num">OEE</th><th>สถานะ</th></tr></thead><tbody>`+
+      sorted.map(x=>{ const c=x.p.c; return `<tr><td><button class="wo-link" data-how="${analysis.indexOf(x)}">${esc(x.p.wo)}</button></td><td>${x.p.date.be}</td><td>${esc(x.p.item)}</td><td class="num">${c.planned}</td><td class="num">${c.qcMin}</td><td class="num">${c.setup}</td><td class="num">${x.p.stop}</td><td class="num">${c.run}</td><td class="num">${pct(c.A)}</td><td class="num">${pct(c.P)}</td><td class="num">${pct(c.Q)}</td><td class="num"><b>${pct(c.oee)}</b></td><td>${statusBadge(x.status)}</td></tr>`; }).join("")+
+      `</tbody></table></div>`;
+    $("c_table").querySelectorAll("[data-how]").forEach(b=>b.addEventListener("click",()=>showHow(+b.dataset.how)));
+  }
+}
+function dayChart(days, tgt, sel){
+  const W=Math.max(300,Math.min(760,$("c_days").clientWidth||640)), H=W<480?240:330, ml=44, mr=12, mt=22, mb=46, iw=W-ml-mr, ih=H-mt-mb;
+  const y = v => mt + ih*(1-v);
+  const step = iw/days.length, bw = Math.min(56, step*0.56);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="กราฟแท่ง OEE รายวัน">`;
+  for(const t of [0,.25,.5,.75,1]){ s += `<line x1="${ml}" x2="${W-mr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" stroke-width="1"/><text x="${ml-8}" y="${y(t)+4}" text-anchor="end">${t*100}%</text>`; }
+  days.forEach((d,i)=>{
+    const cx = ml + step*i + step/2, v = Math.max(0,Math.min(1,d.a.oee)), top = y(v), x0 = cx-bw/2, base = y(0), r = Math.min(4, (base-top)/2);
+    const dim = sel!=="all" && d.d!==sel;
+    s += `<path d="M${x0},${base} L${x0},${top+r} Q${x0},${top} ${x0+r},${top} L${x0+bw-r},${top} Q${x0+bw},${top} ${x0+bw},${top+r} L${x0+bw},${base} Z" fill="${dim?"var(--line-2)":"var(--bar)"}"/>`;
+    s += `<text class="vlab" x="${cx}" y="${top-6}" text-anchor="middle">${(d.a.oee*100).toFixed(1)}%</text>`;
+    s += `<text x="${cx}" y="${H-mb+18}" text-anchor="middle">${d.be.slice(0,5)}</text>${W>=480?`<text x="${cx}" y="${H-mb+33}" text-anchor="middle" style="font-size:12px">${d.a.n} ใบผลิต</text>`:""}`;
+    s += `<rect x="${ml+step*i}" y="${mt}" width="${step}" height="${ih}" fill="transparent" data-day="${d.d}" data-tip="<b>${d.be}</b><br>OEE ${pct(d.a.oee)}<br>A ${pct(d.a.A)} · P ${pct(d.a.P)} · Q ${pct(d.a.Q)}<br>OK ${n0(d.a.ok)} NG ${n0(d.a.ng)} (${d.a.n} ใบผลิต)<br><i>คลิกเพื่อดูเฉพาะวันนี้</i>"/>`;
+  });
+  s += `<line x1="${ml}" x2="${W-mr}" y1="${y(tgt)}" y2="${y(tgt)}" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="5 4" pointer-events="none"/><text x="${W-mr}" y="${y(tgt)-6}" text-anchor="end" style="fill:var(--accent-ink);font-weight:600">เป้าหมาย ${(tgt*100).toFixed(0)}%</text>`;
+  s += `<line x1="${ml}" x2="${W-mr}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink-3)" stroke-width="1"/>`;
+  return s + "</svg>";
+}
+function showHow(i){
+  const x = analysis[i], p = x.p, c = p.c, S = state.settings;
+  $("dlg_t").textContent = `วิธีคำนวณ OEE ${p.wo} (${p.item}) ${p.date.be}`;
+  $("dlg_b").innerHTML = `<div class="formula">ข้อมูล: QC ${hhmm(p.qcStart)}–${hhmm(p.qcEnd)} · พิมพ์ ${hhmm(p.printStart)}–${hhmm(p.printEnd)} · OK ${p.ok} · NG ${p.ng} · SPEED ${p.speed} · หยุดเครื่อง ${p.stop} นาที
+
+1) เวลาตามแผน = ${hhmm(p.printEnd)} − ${hhmm(S.qcAsLoss?p.qcStart:p.qcEnd)} = ${c.planned} นาที
+   - ตรวจ QC ${c.qcMin} นาที${S.qcAsLoss?"":" (ไม่นับเป็นสูญเสียตามการตั้งค่า)"}
+   - เตรียมเครื่อง/เปลี่ยนเพลท (QC เสร็จ → เริ่มพิมพ์) ${c.setup} นาที
+2) เวลาเดินเครื่อง = (${hhmm(p.printEnd)} − ${hhmm(p.printStart)}) − ${p.stop} = ${c.gross} − ${p.stop} = ${c.run} นาที
+3) Availability = ${c.run} ÷ ${c.planned} = ${c.A.toFixed(4)} (${pct(c.A)})
+4) Performance  = ${p.speed} ÷ ${S.stdSpeed} = ${c.P.toFixed(4)} (${pct(c.P)})
+5) Quality      = ${p.ok} ÷ (${p.ok} + ${p.ng}) = ${c.Q.toFixed(4)} (${pct(c.Q,2)})
+6) OEE = ${c.A.toFixed(4)} × ${c.P.toFixed(4)} × ${c.Q.toFixed(4)} = ${c.oee.toFixed(4)} → <b>${pct(c.oee)}</b></div>`+issuesList(x.iss);
+  $("dlg_f").innerHTML = '<button class="btn" id="dlg_close2">ปิด</button>'; $("dlg_close2").onclick=()=>$("dlg").close();
+  $("dlg").showModal();
+}
+
+let _rz; window.addEventListener("resize",()=>{ clearTimeout(_rz); _rz=setTimeout(()=>{ if($("tab-dash").classList.contains("on")) renderDash(); },150); });
+/* ---------- PRINT REPORT ---------- */
+function buildReport(){
+  const S = state.settings, dsel=$("fl_date").value, fsel=$("fl_fam").value;
+  const all = validRows();
+  const rows = all.filter(x=>(dsel==="all"||x.p.date.iso===dsel)&&(fsel==="all"||family(x.p.item)===fsel));
+  if(!rows.length) return null;
+  const useShift = S.basis==="shift" && fsel==="all";
+  const a = aggregate(rows,S,useShift), tgt=S.targetOEE/100;
+  const dayMap={}; rows.forEach(x=>(dayMap[x.p.date.iso]=dayMap[x.p.date.iso]||[]).push(x));
+  const days = Object.keys(dayMap).sort().map(d=>({be:dayMap[d][0].p.date.be, a:aggregate(dayMap[d],S,useShift)}));
+  const L=a.loss, losses=[["qc",L.qc],["setup",L.setup],["stop",L.stop],["idle",L.idle],["speed",L.speed],["qual",L.qual]].filter(x=>x[1]>0.05).sort((p,q)=>q[1]-p[1]);
+  const famMap={}; rows.forEach(x=>(famMap[family(x.p.item)]=famMap[family(x.p.item)]||[]).push(x));
+  const fams = Object.keys(famMap).map(f=>({f,a:aggregate(famMap[f],S,false)})).sort((p,q)=>q.a.oee-p.a.oee);
+  const errs = analysis.filter(x=>x.status==="error");
+  const scope = (dsel==="all" ? (days.length>1?`${days[0].be} ถึง ${days[days.length-1].be}`:days[0].be) : rows[0].p.date.be) + (fsel==="all"?"":` กลุ่มสินค้า ${fsel}`);
+  const now = new Date().toLocaleString("th-TH",{dateStyle:"long",timeStyle:"short"});
+  const ins = [...$("insights").querySelectorAll("li")].map(li=>li.textContent);
+  const tr = (cells,left=1)=>"<tr>"+cells.map((c,i)=>`<td${i>=left?' class="n"':""}>${c}</td>`).join("")+"</tr>";
+  const sorted = rows.slice().sort((p,q)=>(p.p.date.iso+p.p.wo).localeCompare(q.p.date.iso+q.p.wo));
+  return `<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>รายงาน OEE M-PT-088 ${esc(scope)}</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>@page{size:A4;margin:14mm}body{font-family:"Noto Sans Thai","Leelawadee UI","Tahoma",sans-serif;color:#111;font-size:11pt;line-height:1.45;margin:0 auto;max-width:190mm;padding:8mm 0}
+h1{font-size:17pt;margin:0}h2{font-size:12.5pt;margin:18px 0 6px;border-bottom:1.5px solid #111;padding-bottom:3px}.meta{color:#444;font-size:10pt;margin:2px 0 12px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #999;margin:8px 0}.kpi div{padding:8px 10px;border-left:1px solid #999}.kpi div:first-child{border-left:0}.kpi b{display:block;font-size:17pt}.kpi span{font-size:9.5pt;color:#444}
+table{border-collapse:collapse;width:100%;font-size:9.5pt}th,td{border:1px solid #bbb;padding:4px 6px;text-align:left}th{background:#eee}td.n,th.n{text-align:right}tr{page-break-inside:avoid}
+ul{margin:4px 0;padding-left:18px}.bad{color:#b00}.sign{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:30px;font-size:10pt}.sign div{border-top:1px solid #111;padding-top:4px;text-align:center}
+.bar{position:fixed;top:0;left:0;right:0;background:#0665d0;color:#fff;padding:8px 14px;font-size:10.5pt;display:flex;gap:10px;align-items:center}.bar button{font:inherit;border:0;border-radius:5px;padding:4px 12px;cursor:pointer}@media print{.bar{display:none}}@media screen{body{padding-top:50px}}</style></head><body>
+<div class="bar">รายงานพร้อมพิมพ์ <button onclick="window.print()">พิมพ์ / บันทึกเป็น PDF</button></div>
+<h1>รายงานประสิทธิผลโดยรวมของเครื่องจักร (OEE)</h1>
+<div class="meta">เครื่องพิมพ์ 3 สี M-PT-088 ช่วงข้อมูล ${esc(scope)} ${a.n} ใบผลิต<br>พิมพ์เมื่อ ${esc(now)} ฐานเวลา${useShift?"ต่อกะ":"ต่อใบผลิต"} ความเร็วมาตรฐาน ${S.stdSpeed} ม./นาที เป้าหมาย OEE ${S.targetOEE}%</div>
+<div class="kpi"><div><span>OEE รวม</span><b class="${a.oee<tgt?"bad":""}">${pct(a.oee)}</b><span>${a.oee>=tgt?"ถึงเป้าหมาย":"ต่ำกว่าเป้า "+((tgt-a.oee)*100).toFixed(1)+" จุด"}</span></div><div><span>Availability</span><b>${pct(a.A)}</b><span>เดินเครื่อง ${n0(a.run)}/${n0(a.planned)} นาที</span></div><div><span>Performance</span><b>${pct(a.P)}</b><span>เฉลี่ย ${n1(a.runSpeed/a.run)}/${S.stdSpeed} ม./นาที</span></div><div><span>Quality</span><b>${pct(a.Q)}</b><span>OK ${n0(a.ok)} NG ${n0(a.ng)} ชิ้น</span></div></div>
+<h2>สิ่งที่ควรปรับปรุง</h2><ul>${ins.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+<h2>OEE รายวัน</h2><table><tr><th>วันที่</th><th class="n">ใบผลิต</th><th class="n">ตามแผน (นาที)</th><th class="n">เดินเครื่อง</th><th class="n">OK</th><th class="n">NG</th><th class="n">A</th><th class="n">P</th><th class="n">Q</th><th class="n">OEE</th></tr>
+${days.map(d=>tr([d.be,d.a.n,n0(d.a.planned),n0(d.a.run),n0(d.a.ok),n0(d.a.ng),pct(d.a.A),pct(d.a.P),pct(d.a.Q),`<b>${pct(d.a.oee)}</b>`])).join("")}
+${tr(["<b>รวม</b>",a.n,n0(a.planned),n0(a.run),n0(a.ok),n0(a.ng),pct(a.A),pct(a.P),pct(a.Q),`<b>${pct(a.oee)}</b>`])}</table>
+<h2>เวลาที่สูญเสียแยกตามสาเหตุ</h2><table><tr><th>สาเหตุ</th><th class="n">นาที</th><th class="n">% ของเวลาตามแผน</th></tr>
+${losses.map(([k,v])=>tr([esc(LOSS_LABEL[k]),n1(v),pct(v/a.planned)])).join("")}${tr(["<b>ได้งานดีเต็มประสิทธิภาพ (= OEE)</b>",n1(L.eff),pct(L.eff/a.planned)])}</table>
+<h2>แยกตามกลุ่มสินค้า</h2><table><tr><th>กลุ่ม</th><th class="n">ใบผลิต</th><th class="n">A</th><th class="n">P</th><th class="n">Q</th><th class="n">NG%</th><th class="n">OEE</th></tr>
+${fams.map(x=>tr([esc(x.f),x.a.n,pct(x.a.A),pct(x.a.P),pct(x.a.Q),pct(x.a.ng/(x.a.ok+x.a.ng),2),`<b>${pct(x.a.oee)}</b>`])).join("")}</table>
+<h2>ผลรายใบผลิต</h2><table><tr><th>ใบผลิต</th><th>วันที่</th><th>รายการ</th><th class="n">ตามแผน</th><th class="n">เดินเครื่อง</th><th class="n">OK</th><th class="n">NG</th><th class="n">A</th><th class="n">P</th><th class="n">Q</th><th class="n">OEE</th></tr>
+${sorted.map(x=>{const c=x.p.c;return tr([esc(x.p.wo),x.p.date.be,esc(x.p.item),c.planned,c.run,n0(x.p.ok),n0(x.p.ng),pct(c.A),pct(c.P),pct(c.Q),`<b>${pct(c.oee)}</b>`],3);}).join("")}</table>
+${errs.length?`<h2>ใบผลิตที่ยังไม่นำมาคำนวณ (${errs.length} ใบ)</h2><table><tr><th>ใบผลิต</th><th>วันที่</th><th>ปัญหาที่พบ</th></tr>${errs.map(x=>`<tr><td>${esc(x.r.wo)}</td><td>${esc(x.p.date?x.p.date.be:x.r.date)}</td><td>${esc(x.iss.filter(i=>i.lv==="error").map(i=>i.m).join("; "))}</td></tr>`).join("")}</table>`:""}
+<div class="sign"><div>ผู้จัดทำรายงาน</div><div>ผู้ตรวจสอบ / หัวหน้าแผนก</div></div>
+</body></html>`;
+}
+async function printReport(){
+  const html = buildReport();
+  if(!html){ toast("ยังไม่มีข้อมูลที่คำนวณได้สำหรับพิมพ์"); return; }
+  const name = `รายงาน_OEE_M-PT-088_${new Date().toISOString().slice(0,10)}.html`;
+  if(dlNS){ await download(name, html, "report"); return; }
+  const w = window.open("", "_blank");
+  if(w){ w.document.open(); w.document.write(html); w.document.close(); setTimeout(()=>{ try{ w.focus(); w.print(); }catch(e){} }, 600); }
+  else { await download(name, html, "report"); }
+}
+$("print_btn").addEventListener("click", printReport);
+/* ---------- tooltip ---------- */
+document.addEventListener("mousemove", e=>{
+  const t = e.target.closest ? e.target.closest("[data-tip]") : null, tip = $("tip");
+  if(!t){ tip.style.display="none"; return; }
+  tip.innerHTML = t.getAttribute("data-tip"); tip.style.display="block";
+  const w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(window.innerWidth-w-8, e.clientX+14)+"px"; tip.style.top = Math.max(8, e.clientY-h-12)+"px";
+});
+
+/* ---------- SETTINGS ---------- */
+const SMAP = {s_std:["stdSpeed","num"], s_target:["targetOEE","num"], s_ng:["ngWarnPct","num"], s_qcw:["qcWarnMin","num"], s_basis:["basis","str"], s_qc:["qcAsLoss","bool"], s_ss:["shiftStart","str"], s_se:["shiftEnd","str"], s_brk:["breakMin","num"]};
+function loadSettingsUI(){
+  for(const [id,[k,t]] of Object.entries(SMAP)){ if(t==="bool") $(id).checked = !!state.settings[k]; else $(id).value = state.settings[k]; }
+  $("s_shiftbox").style.display = state.settings.basis==="shift" ? "grid" : "none";
+}
+for(const [id,[k,t]] of Object.entries(SMAP)){
+  $(id).addEventListener("change",()=>{
+    let v = t==="bool" ? $(id).checked : t==="num" ? parseFloat($(id).value) : $(id).value;
+    if(t==="num" && (!isFinite(v) || v<0 || (k==="stdSpeed"&&v<=0))){ toast("ค่าไม่ถูกต้อง"); loadSettingsUI(); return; }
+    state.settings[k] = v; loadSettingsUI(); refresh(); $("s_saved").textContent = "บันทึกการตั้งค่าแล้ว · คำนวณใหม่ทุกหน้าแล้ว";
+  });
+}
+$("s_reset").addEventListener("click",()=>{ state.settings = Object.assign({},DEFAULT_SETTINGS); loadSettingsUI(); refresh(); $("s_saved").textContent = "คืนค่าเริ่มต้นแล้ว"; });
+
+/* ---------- init ---------- */
+loadSettingsUI();
+analysis = analyzeList(state.records, state.settings);
+resetForm();
+refresh();
+if(!GAS && !state.records.length) showTab("help");
+if(GAS){
+  document.getElementById("loading").hidden = false;
+  GAS.withSuccessHandler(r=>{
+    applyServerState(r); _serverReady = true;
+    try{ localStorage.setItem(STORE_KEY, JSON.stringify(state)); }catch(e){}
+    loadSettingsUI(); analysis = analyzeList(state.records, state.settings); resetForm(); refresh();
+    document.getElementById("loading").hidden = true; setSync("ok", "");
+    showTab(state.records.length ? "dash" : "help");
+  }).withFailureHandler(err=>{
+    document.getElementById("loading").hidden = true; setSync("err", err && err.message);
+    toast("โหลดข้อมูลจาก Google Sheet ไม่สำเร็จ แสดงข้อมูลที่เก็บในเครื่องนี้แทน");
+  }).getState();
+  document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible") pullFromServer(); });
+  setInterval(()=>{ if(document.visibilityState==="visible") pullFromServer(); }, 60000);
+}
+</script>
+</body>
+</html>
