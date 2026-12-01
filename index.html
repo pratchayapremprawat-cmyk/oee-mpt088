@@ -1072,7 +1072,7 @@ function renderStaged(){
   const base = mode==="append" ? state.records : [];
   const rows = analyzeList(base.concat(staged), state.settings).slice(base.length);
   const e = rows.filter(x=>x.status==="error").length, w = rows.filter(x=>x.status==="warn").length;
-  let h = `<div class="actions" style="margin:0 0 8px"><span class="badge b-info">${rows.length} แถว</span><span class="badge b-ok">✓ ผ่าน ${rows.length-e-w}</span><span class="badge b-warn">! ควรตรวจสอบ ${w}</span><span class="badge b-err">✕ ต้องแก้ไข ${e}</span></div>`;
+  let h = `<div class="actions" style="margin:0 0 8px"><span class="badge b-info">${rows.length} แถว</span><span class="badge b-ok">✓ ผ่าน ${rows.length-e-w}</span><span class="badge b-warn">! ควรตรวจสอบ ${w}</span><span class="badge b-err">✕ ต้องแก้ไข ${e}</span><span style="flex:1"></span>${e&&e<rows.length?`<button class="btn sm" id="imp_del_err">ลบแถวที่ต้องแก้ไข (${e})</button>`:""}<button class="btn sm danger" id="imp_clear_all">ล้างตารางทั้งหมด</button></div>`;
   h += `<div class="tablewrap"><table><thead><tr><th>สถานะ / ปัญหาที่พบ</th>${EDIT_COLS.map(k=>`<th>${esc(FIELDS.find(f=>f.k===k).th)}</th>`).join("")}<th></th></tr></thead><tbody>`;
   rows.forEach((x,i)=>{
     const bad = new Set(x.iss.filter(s=>s.lv==="error").map(s=>s.f));
@@ -1083,8 +1083,11 @@ function renderStaged(){
   h += "</tbody></table></div>";
   $("imp_preview").innerHTML = h; $("imp_actions").style.display = "flex";
   $("imp_preview").querySelectorAll("input.cell").forEach(inp=>inp.addEventListener("change",()=>{ staged[+inp.dataset.i][inp.dataset.k]=inp.value; renderStaged(); }));
-  $("imp_preview").querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>{ staged.splice(+b.dataset.del,1); if(!staged.length){ staged=null; $("imp_preview").innerHTML='<div class="empty">ไม่มีแถวเหลือ</div>'; $("imp_actions").style.display="none"; renderSampleChips(); } else renderStaged(); }));
+  $("imp_preview").querySelectorAll("[data-del]").forEach(b=>b.addEventListener("click",()=>{ staged.splice(+b.dataset.del,1); if(!staged.length) clearStaged("ไม่มีแถวเหลือ"); else renderStaged(); }));
+  $("imp_clear_all").addEventListener("click",()=>{ const n=staged.length; clearStaged('ล้างตารางแล้ว วางข้อมูลหรือลากไฟล์ใหม่ในขั้นที่ 2 ได้เลย'); $("imp_text").value=""; toast(`ล้างตารางตรวจทาน ${n} แถวแล้ว (ข้อมูลที่นำเข้าไปก่อนหน้าไม่ถูกลบ)`); });
+  const de=$("imp_del_err"); if(de) de.addEventListener("click",()=>{ const keep=new Set(rows.map((x,i)=>x.status==="error"?-1:i)); const n=staged.length; staged=staged.filter((_,i)=>keep.has(i)); toast(`ลบแถวที่ต้องแก้ไข ${n-staged.length} แถวแล้ว`); if(!staged.length) clearStaged("ไม่มีแถวเหลือ"); else renderStaged(); });
 }
+function clearStaged(msg){ staged=null; $("imp_preview").innerHTML=`<div class="empty">${esc(msg)}</div>`; $("imp_actions").style.display="none"; renderSampleChips(); }
 document.querySelectorAll('input[name="imp_mode"]').forEach(r=>r.addEventListener("change",()=>staged&&renderStaged()));
 $("imp_go").addEventListener("click",()=>{
   if(!staged) return;
